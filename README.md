@@ -25,6 +25,8 @@ Tarama araçlarının (Nessus, OpenVAS / Greenbone, Nmap ya da Excel / CSV) çı
 
 PHP 8.3 + MariaDB ile yazıldı. Framework, Composer bağımlılığı ve CDN yok. Ubuntu Server 24.04 üzerinde tek komutla kurulur. Sunucunun internete çıkması gerekmez.
 
+> **Kullanım kılavuzu:** [Gedik-Kullanim-Kilavuzu.pdf](docs/kilavuz/Gedik-Kullanim-Kilavuzu.pdf) (25 sayfa, A4). Roller, tarama yükleme, bulgular, öncelik hesabı, istisna onayı, raporlar, önerilen çalışma düzeni ve sık sorulan sorular. Son kullanıcılar ve yöneticiler için.
+
 ## İçindekiler
 
 - [Ne yapar](#ne-yapar)
@@ -520,7 +522,7 @@ GEDIK_CONFIG=tests/config.test.php php tests/run.php
 bin/         migrate, create-user, seed-demo, daily
 database/    migration'lar (tablolar, tetikleyiciler)
 deploy/      install.sh, backup.sh, nginx, php-fpm, systemd
-docs/        ekran görüntüleri
+docs/        ekran görüntüleri ve kullanım kılavuzu (PDF)
 public/      index.php ve statik dosyalar (static/)
 src/         alan sınıfları, ayrıştırıcılar ve route'lar
 templates/   sayfa şablonları
