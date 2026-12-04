@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -oX sample-nmap.xml 192.0.2.0/28" start="1772700000" version="7.94" xmloutputversion="1.05">
+<host starttime="1772700000" endtime="1772700300"><status state="up" reason="syn-ack"/><address addr="192.0.2.10" addrtype="ipv4"/><address addr="00:11:22:33:44:55" addrtype="mac"/>
+<hostnames><hostname name="app01.example.test" type="PTR"/></hostnames>
+<ports><port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh" product="OpenSSH" version="8.9p1" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="3306"><state state="open" reason="syn-ack"/><service name="mysql" product="MariaDB" version="10.6.12" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="8080"><state state="closed" reason="reset"/><service name="http-proxy" method="table" conf="3"/></port></ports>
+<os><osmatch name="Linux 5.0 - 5.14" accuracy="96"/></os></host>
+<host><status state="down" reason="no-response"/><address addr="192.0.2.12" addrtype="ipv4"/></host>
+<host><status state="up" reason="arp-response"/><address addr="192.0.2.13" addrtype="ipv4"/><hostnames/>
+<ports><port protocol="udp" portid="161"><state state="open" reason="udp-response"/><service name="snmp" method="probed" conf="10"/></port></ports></host>
+<runstats><finished time="1772700400" timestr="Thu Mar  5 08:46:40 2026" elapsed="400" exit="success"/><hosts up="2" down="1" total="3"/></runstats>
+</nmaprun>

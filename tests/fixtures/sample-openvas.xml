@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report id="f1" format_id="a994b278-1f62-11e1-96ac-406186ea4fc5" extension="xml" content_type="text/xml">
+<report id="f1">
+<scan_start>2026-03-05T08:00:00Z</scan_start>
+<results>
+<result id="r1"><name>Apache HTTP Server &lt; 2.4.58 Multiple Vulnerabilities</name><host>198.51.100.5<hostname>www.example.test</hostname></host><port>443/tcp</port>
+<nvt oid="1.3.6.1.4.1.25623.1.0.170001"><type>nvt</type><name>Apache HTTP Server &lt; 2.4.58 Multiple Vulnerabilities</name><tags>summary=Apache is prone to multiple vulnerabilities.|insight=HTTP/2 stream handling.|solution_type=VendorFix</tags><solution type="VendorFix">Update to version 2.4.58 or later.</solution>
+<severities score="7.5"><severity type="cvss_base_v3"><value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</value><score>7.5</score></severity></severities>
+<refs><ref type="cve" id="CVE-2023-44487"/><ref type="cve" id="CVE-2023-45802"/><ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"/></refs></nvt>
+<threat>High</threat><severity>7.5</severity><description>Installed version: 2.4.52</description></result>
+<result id="r2"><name>OS Detection Consolidation and Reporting</name><host>198.51.100.5</host><port>general/tcp</port>
+<nvt oid="1.3.6.1.4.1.25623.1.0.105937"><type>nvt</type><name>OS Detection Consolidation and Reporting</name><tags>summary=OS detection.</tags><severities score="0.0"/></nvt>
+<threat>Log</threat><severity>0.0</severity><description>Ubuntu 22.04</description></result>
+<result id="r3"><name>Weak Host Key Algorithm(s) (SSH)</name><host>198.51.100.6</host><port>22/tcp</port>
+<nvt oid="1.3.6.1.4.1.25623.1.0.117687"><type>nvt</type><name>Weak Host Key Algorithm(s) (SSH)</name><tags>summary=Weak host key.</tags>
+<severities score="5.3"><severity type="cvss_base_v3"><value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</value><score>5.3</score></severity></severities><refs/></nvt>
+<threat>Medium</threat><severity>5.3</severity><description>ssh-dss</description></result>
+</results>
+<host><ip>198.51.100.5</ip><detail><name>hostname</name><value>www.example.test</value></detail><detail><name>best_os_txt</name><value>Ubuntu 22.04</value></detail></host>
+<host><ip>198.51.100.6</ip><detail><name>best_os_txt</name><value>Debian 12</value></detail></host>
+<scan_end>2026-03-05T09:30:00Z</scan_end>
+</report>
+</report>

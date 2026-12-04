@@ -1,0 +1,9 @@
+[Unit]
+Description=Gedik - her gun 00:10'da gunluk gorev
+
+[Timer]
+OnCalendar=*-*-* 00:10:00 Europe/Istanbul
+Persistent=true
+
+[Install]
+WantedBy=timers.target

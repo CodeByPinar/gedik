@@ -1,0 +1,5 @@
+Host,Port,Protocol,Name,Risk,CVSS v3.0 Base Score,CVE,Plugin ID,Solution
+192.0.2.20,443,tcp,Expired TLS certificate,Medium,5.3,,51192,Renew the certificate
+192.0.2.20,443,tcp,"Weak cipher, 3DES",High,7.5,CVE-2016-2183,42873,Disable 3DES
+192.0.2.21,0,tcp,Informational banner,None,,,10287,
+web02.example.test,80,tcp,=HYPERLINK("x") title,,9.8,"CVE-2021-41773, CVE-2021-42013",99999,Patch

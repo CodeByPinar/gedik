@@ -1,0 +1,26 @@
+<?xml version="1.0" ?>
+<NessusClientData_v2>
+<Policy><policyName>Basic Network Scan</policyName></Policy>
+<Report name="Fixture" xmlns:cm="http://www.nessus.org/cm">
+<ReportHost name="192.0.2.10"><HostProperties>
+<tag name="HOST_END">Mon Mar  2 10:15:00 2026</tag>
+<tag name="host-ip">192.0.2.10</tag>
+<tag name="host-fqdn">app01.example.test</tag>
+<tag name="operating-system">Linux Kernel 5.15 on Ubuntu 22.04</tag>
+</HostProperties>
+<ReportItem port="22" svc_name="ssh" protocol="tcp" severity="0" pluginID="10267" pluginName="SSH Server Type and Version Information" pluginFamily="Service detection"><description>Info.</description><risk_factor>None</risk_factor></ReportItem>
+<ReportItem port="443" svc_name="www" protocol="tcp" severity="0" pluginID="10107" pluginName="HTTP Server Type and Version" pluginFamily="Web Servers"><description>Info.</description><risk_factor>None</risk_factor></ReportItem>
+<ReportItem port="443" svc_name="www" protocol="tcp" severity="0" pluginID="22964" pluginName="Service Detection" pluginFamily="Service detection"><description>Info.</description><risk_factor>None</risk_factor></ReportItem>
+<ReportItem port="22" svc_name="ssh" protocol="tcp" severity="3" pluginID="201194" pluginName="OpenSSH &lt; 9.8 RCE" pluginFamily="Misc."><description>Race condition &amp; RCE.</description><solution>Upgrade OpenSSH.</solution><risk_factor>High</risk_factor><cvss3_base_score>8.1</cvss3_base_score><cvss3_vector>CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H</cvss3_vector><cve>CVE-2024-6387</cve><plugin_output>Installed: OpenSSH_8.9p1</plugin_output></ReportItem>
+<ReportItem port="443" svc_name="www" protocol="tcp" severity="2" pluginID="104743" pluginName="TLS Version 1.0 Protocol Detection" pluginFamily="Service detection"><description>TLS 1.0.</description><solution>Disable TLS 1.0.</solution><risk_factor>Medium</risk_factor><cvss3_base_score>6.5</cvss3_base_score></ReportItem>
+</ReportHost>
+<ReportHost name="192.0.2.11"><HostProperties>
+<tag name="HOST_END">Mon Mar  2 10:20:00 2026</tag>
+<tag name="host-ip">192.0.2.11</tag>
+<tag name="netbios-name">WIN-FS</tag>
+</HostProperties>
+<ReportItem port="445" svc_name="cifs" protocol="tcp" severity="4" pluginID="97833" pluginName="MS17-010: Security Update for Microsoft Windows SMB Server" pluginFamily="Windows"><description>SMB RCE.</description><solution>Apply MS17-010.</solution><risk_factor>Critical</risk_factor><cvss3_base_score>8.1</cvss3_base_score><cve>CVE-2017-0143</cve><cve>CVE-2017-0144</cve></ReportItem>
+<ReportItem port="0" svc_name="general" protocol="icmp" severity="1" pluginID="10114" pluginName="ICMP Timestamp Request Remote Date Disclosure" pluginFamily="General"><description>ICMP.</description><risk_factor>Low</risk_factor><cvss3_base_score>2.1</cvss3_base_score><cve>CVE-1999-0524</cve></ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>
