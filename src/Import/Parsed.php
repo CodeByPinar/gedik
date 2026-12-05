@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik\Import;
+namespace Yama\Import;
 
-use Gedik\Gedik;
+use Yama\Yama;
 
 /**
  * Ayrıştırıcıların ortak çıktısı. Varlık anahtarı IP, yoksa küçük harfli ad.
@@ -52,7 +52,7 @@ final class Parsed
         }
         $cves = [];
         foreach ((array) ($f['cves'] ?? []) as $c) {
-            if (($c = Gedik::normalizeCve((string) $c)) !== null) {
+            if (($c = Yama::normalizeCve((string) $c)) !== null) {
                 $cves[$c] = true;
             }
         }

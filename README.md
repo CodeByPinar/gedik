@@ -1,18 +1,18 @@
 <div align="center">
 
-# Gedik
+# Yama
 
 **Zafiyet yönetimi aracı**
 
 Tarama sonuçlarını içe aktarma · Önceliklendirme · Giderme süreleri · Risk kabulü ve onay
 
-[![CI](https://github.com/CodeByPinar/gedik/actions/workflows/ci.yml/badge.svg)](https://github.com/CodeByPinar/gedik/actions/workflows/ci.yml) ![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.1.0-7c3aed) ![PHP](https://img.shields.io/badge/PHP-8.3-777bb4?logo=php&logoColor=white) ![MariaDB](https://img.shields.io/badge/MariaDB-10.11-003545?logo=mariadb&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04_LTS-e95420?logo=ubuntu&logoColor=white) [![Lisans](https://img.shields.io/badge/lisans-MIT-7c3aed)](LICENSE)
+[![CI](https://github.com/CodeByPinar/yama/actions/workflows/ci.yml/badge.svg)](https://github.com/CodeByPinar/yama/actions/workflows/ci.yml) ![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.1.0-7c3aed) ![PHP](https://img.shields.io/badge/PHP-8.3-777bb4?logo=php&logoColor=white) ![MariaDB](https://img.shields.io/badge/MariaDB-10.11-003545?logo=mariadb&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04_LTS-e95420?logo=ubuntu&logoColor=white) [![Lisans](https://img.shields.io/badge/lisans-MIT-7c3aed)](LICENSE)
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/panel-dark.png">
-  <img src="docs/screenshots/panel-light.png" alt="Gedik paneli: kritik ve süresi geçen açıklar, haftalık eğilim, zamanında giderme oranı">
+  <img src="docs/screenshots/panel-light.png" alt="Yama paneli: kritik ve süresi geçen açıklar, haftalık eğilim, zamanında giderme oranı">
 </picture>
 
 <sub>Panel: süresi geçen açıklar, son 12 haftanın eğilimi ve önce ele alınması gerekenler. Görüntüler GitHub temanıza göre açık ya da koyu gelir.</sub>
@@ -25,7 +25,9 @@ Tarama araçlarının (Nessus, OpenVAS / Greenbone, Nmap ya da Excel / CSV) çı
 
 PHP 8.3 + MariaDB ile yazıldı. Framework, Composer bağımlılığı ve CDN yok. Ubuntu Server 24.04 üzerinde tek komutla kurulur. Sunucunun internete çıkması gerekmez.
 
-> **Kullanım kılavuzu:** [Gedik-Kullanim-Kilavuzu.pdf](docs/kilavuz/Gedik-Kullanim-Kilavuzu.pdf) (25 sayfa, A4). Roller, tarama yükleme, bulgular, öncelik hesabı, istisna onayı, raporlar, önerilen çalışma düzeni ve sık sorulan sorular. Son kullanıcılar ve yöneticiler için.
+<sub>Proje Aralık 2026'ya kadar **Gedik** adını taşıyordu. Gedik adıyla yapılmış 0.1 kurulumları (`/opt/gedik`, `gedik` veritabanı) yeni ada kendiliğinden taşınmaz; Yama yanına ayrı olarak kurulur.</sub>
+
+> **Kullanım kılavuzu:** [Yama-Kullanim-Kilavuzu.pdf](docs/kilavuz/Yama-Kullanim-Kilavuzu.pdf) (25 sayfa, A4). Roller, tarama yükleme, bulgular, öncelik hesabı, istisna onayı, raporlar, önerilen çalışma düzeni ve sık sorulan sorular. Son kullanıcılar ve yöneticiler için.
 
 ## İçindekiler
 
@@ -152,9 +154,9 @@ CISA KEV ve EPSS dosyaları elle yüklenir; sunucunun internete çıkması gerek
 
 ## Kurulum
 
-Gedik tek bir Ubuntu Server 24.04 LTS sunucusuna, tek bir betikle kurulur. Aşağıdaki adımlar boş bir sanal makineden çalışan bir kuruluma kadar her şeyi anlatır. Ubuntu kurulumu dahil yaklaşık 20–30 dakika sürer.
+Yama tek bir Ubuntu Server 24.04 LTS sunucusuna, tek bir betikle kurulur. Aşağıdaki adımlar boş bir sanal makineden çalışan bir kuruluma kadar her şeyi anlatır. Ubuntu kurulumu dahil yaklaşık 20–30 dakika sürer.
 
-**Adımlar:** [Gereksinimler](#gereksinimler) · [1. Sunucuyu hazırlama](#1-sunucuyu-hazırlama) · [2. Gedik'i kurma](#2-gediki-kurma) · [3. İlk giriş](#3-i%CC%87lk-giri%C5%9F) · [4. İlk tarama](#4-i%CC%87lk-tarama) · [5. Gerçek TLS sertifikası](#5-gerçek-tls-sertifikası) · [6. Kurulumu doğrulama](#6-kurulumu-doğrulama) · [Güncelleme](#güncelleme) · [Demo](#demo) · [Aynı sunucuda başka site](#aynı-sunucuda-başka-site) · [Sorun giderme](#sorun-giderme)
+**Adımlar:** [Gereksinimler](#gereksinimler) · [1. Sunucuyu hazırlama](#1-sunucuyu-hazırlama) · [2. Yama'yı kurma](#2-yamayı-kurma) · [3. İlk giriş](#3-i%CC%87lk-giri%C5%9F) · [4. İlk tarama](#4-i%CC%87lk-tarama) · [5. Gerçek TLS sertifikası](#5-gerçek-tls-sertifikası) · [6. Kurulumu doğrulama](#6-kurulumu-doğrulama) · [Güncelleme](#güncelleme) · [Demo](#demo) · [Aynı sunucuda başka site](#aynı-sunucuda-başka-site) · [Sorun giderme](#sorun-giderme)
 
 ### Gereksinimler
 
@@ -167,7 +169,7 @@ Gedik tek bir Ubuntu Server 24.04 LTS sunucusuna, tek bir betikle kurulur. Aşa�
 | Ağ | İnternet (yalnızca paket kurulumu için) | Sabit IP ya da DNS kaydı |
 | Erişim | `sudo` yetkili bir kullanıcı | SSH anahtarıyla giriş |
 
-Nginx, PHP-FPM 8.3 ve MariaDB yalnızca Ubuntu'nun resmî depolarından kurulur. Ek PPA, Docker, Composer ya da CDN gerekmez. Gedik tarama yapmaz; tarama aracınızın ürettiği dosyayı okur.
+Nginx, PHP-FPM 8.3 ve MariaDB yalnızca Ubuntu'nun resmî depolarından kurulur. Ek PPA, Docker, Composer ya da CDN gerekmez. Yama tarama yapmaz; tarama aracınızın ürettiği dosyayı okur.
 
 ### 1. Sunucuyu hazırlama
 
@@ -182,14 +184,14 @@ Nginx, PHP-FPM 8.3 ve MariaDB yalnızca Ubuntu'nun resmî depolarından kurulur.
    - **Köprü (Bridged):** Sunucu yerel ağdan IP alır, aynı ağdaki herkes erişir. Kurum içi kullanım için.
    - **NAT + port yönlendirme:** Sunucuya yalnızca kendi bilgisayarınızdan erişilir. Deneme için.
 
-VirtualBox'ta NAT kullanıyorsanız, makine kapalıyken şu yönlendirmeleri ekleyin (`Gedik-Server` yerine makinenizin adını yazın):
+VirtualBox'ta NAT kullanıyorsanız, makine kapalıyken şu yönlendirmeleri ekleyin (`Yama-Server` yerine makinenizin adını yazın):
 
 ```powershell
-VBoxManage modifyvm "Gedik-Server" --natpf1 "https,tcp,127.0.0.1,8443,,443"
-VBoxManage modifyvm "Gedik-Server" --natpf1 "ssh,tcp,127.0.0.1,2222,,22"
+VBoxManage modifyvm "Yama-Server" --natpf1 "https,tcp,127.0.0.1,8443,,443"
+VBoxManage modifyvm "Yama-Server" --natpf1 "ssh,tcp,127.0.0.1,2222,,22"
 ```
 
-Bu durumda Gedik `https://localhost:8443`, SSH `ssh -p 2222 kullanici@127.0.0.1` ile açılır.
+Bu durumda Yama `https://localhost:8443`, SSH `ssh -p 2222 kullanici@127.0.0.1` ile açılır.
 
 </details>
 
@@ -205,7 +207,7 @@ Kurulum sihirbazında varsayılanlar uygundur. Yalnızca şunlara dikkat edin:
 | Kurulum türü | **Ubuntu Server** (minimized değil) |
 | Ağ | DHCP ya da sabit IP; kurum içinde sabit IP önerilir |
 | Disk | Tüm diski kullan; LVM varsayılanı uygundur |
-| Profil | Sunucu adı (ör. `gedik`) ve `sudo` yetkili kullanıcınız |
+| Profil | Sunucu adı (ör. `yama`) ve `sudo` yetkili kullanıcınız |
 | SSH | **Install OpenSSH server** işaretli |
 | Ek paketler (snap) | Hiçbiri |
 
@@ -223,15 +225,15 @@ Saat dilimini değiştirmeniz gerekmez: uygulama ve veritabanı oturumu Türkiye
 
 </details>
 
-### 2. Gedik'i kurma
+### 2. Yama'yı kurma
 
 Sunucuya yeniden bağlanın, kodu indirin ve kurulum betiğini çalıştırın:
 
 ```bash
 sudo apt-get install -y git
-git clone https://github.com/CodeByPinar/gedik.git
-cd gedik
-sudo ./deploy/install.sh --domain gedik.kurum.local --admin-email ben@kurum.local --admin-name "Ad Soyad"
+git clone https://github.com/CodeByPinar/yama.git
+cd yama
+sudo ./deploy/install.sh --domain yama.kurum.local --admin-email ben@kurum.local --admin-name "Ad Soyad"
 ```
 
 `--domain` için kullanıcıların tarayıcıya yazacağı adı verin. DNS kaydınız yoksa sunucunun IP adresini de yazabilirsiniz.
@@ -251,13 +253,13 @@ sudo ./deploy/install.sh --domain gedik.kurum.local --admin-email ben@kurum.loca
 **Betiğin yaptıkları**
 
 1. Nginx, PHP-FPM 8.3 (`mysql`, `mbstring`, `intl`, `xml` eklentileriyle) ve MariaDB'yi kurar.
-2. `gedik` sistem kullanıcısını açar; kodu `root` sahipliğinde `/opt/gedik`'e kopyalar. Uygulama kendi kodunu değiştiremez.
-3. Biri migration, biri uygulama için iki veritabanı hesabı açar. Parolaları rastgele üretir ve `/etc/gedik/config.php` dosyasına (`root:gedik`, 640) yazar. Uygulama hesabının `TRIGGER`, `DROP`, `ALTER` yetkisi yoktur.
+2. `yama` sistem kullanıcısını açar; kodu `root` sahipliğinde `/opt/yama`'e kopyalar. Uygulama kendi kodunu değiştiremez.
+3. Biri migration, biri uygulama için iki veritabanı hesabı açar. Parolaları rastgele üretir ve `/etc/yama/config.php` dosyasına (`root:yama`, 640) yazar. Uygulama hesabının `TRIGGER`, `DROP`, `ALTER` yetkisi yoktur.
 4. Migration'ları uygular: tablolar ve koruma tetikleyicileri.
-5. `gedik` kullanıcısıyla çalışan ayrı bir PHP-FPM havuzu kurar (`open_basedir` ile kendi dizinleriyle sınırlı). Yükleme sınırı 50 MB.
+5. `yama` kullanıcısıyla çalışan ayrı bir PHP-FPM havuzu kurar (`open_basedir` ile kendi dizinleriyle sınırlı). Yükleme sınırı 50 MB.
 6. Nginx'te yalnızca `public/` klasörünü yayınlar; `index.php` dışındaki hiçbir `.php` dosyası çalışmaz. HTTP'yi HTTPS'e yönlendirir.
-7. `--domain` adına kendinden imzalı TLS sertifikası üretir (`/etc/ssl/gedik/`).
-8. İki zamanlayıcı açar: gece yedeği (`gedik-backup.timer`, 03:15) ve günlük görev (`gedik-daily.timer`, 00:10; süresi dolan istisnaları kapatır, onaylanmadan bırakılan yüklemeleri siler).
+7. `--domain` adına kendinden imzalı TLS sertifikası üretir (`/etc/ssl/yama/`).
+8. İki zamanlayıcı açar: gece yedeği (`yama-backup.timer`, 03:15) ve günlük görev (`yama-daily.timer`, 00:10; süresi dolan istisnaları kapatır, onaylanmadan bırakılan yüklemeleri siler).
 9. UFW'de yalnızca SSH, HTTP ve HTTPS'e izin verir.
 10. İlk yöneticiyi açar ve geçici parolasını ekrana **bir kez** yazar.
 
@@ -270,25 +272,25 @@ Geçici parola: ••••••••••••••••••••
 Bu parola bir daha gösterilmeyecek.
 
 ==> Kurulum tamam
-    Adres:  https://gedik.kurum.local/   (ya da https://192.168.1.50/)
-    Ayarlar: /etc/gedik/config.php · Yedekler: /var/backups/gedik
+    Adres:  https://yama.kurum.local/   (ya da https://192.168.1.50/)
+    Ayarlar: /etc/yama/config.php · Yedekler: /var/backups/yama
 ```
 
 > Geçici parolayı hemen bir parola yöneticisine kaydedin. Kaybederseniz [Sorun giderme](#sorun-giderme) bölümüne bakın.
 
 ### 3. İlk giriş
 
-1. **Adı çözümleyin.** DNS kaydı yoksa, Gedik'i açacağınız bilgisayarın `hosts` dosyasına sunucuyu ekleyin:
+1. **Adı çözümleyin.** DNS kaydı yoksa, Yama'yı açacağınız bilgisayarın `hosts` dosyasına sunucuyu ekleyin:
    - Windows: `C:\Windows\System32\drivers\etc\hosts` (Not Defteri'ni yönetici olarak açın)
    - macOS / Linux: `/etc/hosts`
 
    ```text
-   192.168.1.50   gedik.kurum.local
+   192.168.1.50   yama.kurum.local
    ```
 
-   VirtualBox NAT kullanıyorsanız IP yerine `127.0.0.1` yazın ve adresin sonuna port ekleyin: `https://gedik.kurum.local:8443`.
+   VirtualBox NAT kullanıyorsanız IP yerine `127.0.0.1` yazın ve adresin sonuna port ekleyin: `https://yama.kurum.local:8443`.
 
-2. **Tarayıcıda açın:** `https://gedik.kurum.local`. Sertifika kendinden imzalı olduğu için tarayıcı uyarı gösterir; bu beklenen durumdur. Gerçek sertifika için [5. adım](#5-gerçek-tls-sertifikası).
+2. **Tarayıcıda açın:** `https://yama.kurum.local`. Sertifika kendinden imzalı olduğu için tarayıcı uyarı gösterir; bu beklenen durumdur. Gerçek sertifika için [5. adım](#5-gerçek-tls-sertifikası).
 3. **Giriş yapın.** Yönetici ilk girişte **kurulum sihirbazına** yönlendirilir. Dört adımda şunları seçersiniz:
 
    | Adım | Ne girilir |
@@ -331,13 +333,13 @@ Bu parola bir daha gösterilmeyecek.
 
    Sıkıştırılmış dosyaları (`.zip`, `.gz`) önce açın. Dosya en fazla 50 MB olabilir.
 
-2. **Kontrol edin.** Gedik dosyayı okur ve kaydetmeden önce özet gösterir: kaç cihaz, kaç yeni açık, kaçının giderildi sayılacağı. Uygunsa **Onayla ve kaydet**.
+2. **Kontrol edin.** Yama dosyayı okur ve kaydetmeden önce özet gösterir: kaç cihaz, kaç yeni açık, kaçının giderildi sayılacağı. Uygunsa **Onayla ve kaydet**.
 3. **Cihazları tamamlayın.** **Varlıklar** sayfasında taramadan gelen cihazlara birim, sorumlu, erişim (internete açık / DMZ / iç ağ) ve iş önemi verin. İnternete açık cihazlarda süre yarıya iner ve öncelik artar.
 4. **Tehdit bilgisini yükleyin** (isteğe bağlı ama önerilir). **Tehdit bilgisi** sayfasındaki bağlantılardan iki dosyayı indirip yükleyin:
    - CISA KEV (`known_exploited_vulnerabilities.json`): saldırılarda kullanıldığı doğrulanan açıklar. Ayda bir yüklemek yeterli.
    - EPSS (`epss_scores-YYYY-MM-DD.csv.gz`): saldırıda kullanılma olasılığı. Haftada bir yüklemek yeterli.
 
-Bundan sonraki her taramada Gedik yeni açıkları ekler, görülmeyenleri "giderildi" yapar, yeniden görülenleri yeniden açar. Düzenli tarama (ör. ayda bir) yeterlidir.
+Bundan sonraki her taramada Yama yeni açıkları ekler, görülmeyenleri "giderildi" yapar, yeniden görülenleri yeniden açar. Düzenli tarama (ör. ayda bir) yeterlidir.
 
 > **Önemli:** Bir açığın "giderildi" sayılması için aynı cihazın yeniden taranması gerekir. Excel / CSV dosyası tüm sistemleri kapsamıyorsa, yükleme sırasında "dosyada olmayan açıkları giderildi say" seçeneğini işaretlemeyin.
 
@@ -347,15 +349,15 @@ Sunucunun internetten erişilebilen bir alan adı varsa Let's Encrypt kullanın:
 
 ```bash
 sudo apt-get install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d gedik.kurum.com.tr
+sudo certbot --nginx -d yama.kurum.com.tr
 ```
 
 Kurum içi sertifika otoriteniz varsa, sertifikayı ve anahtarı Nginx'in kullandığı yollara koyun:
 
 ```bash
-sudo cp gedik.crt /etc/ssl/gedik/gedik.crt          # sunucu + ara sertifikalar (fullchain)
-sudo cp gedik.key /etc/ssl/gedik/gedik.key
-sudo chmod 600 /etc/ssl/gedik/gedik.key
+sudo cp yama.crt /etc/ssl/yama/yama.crt          # sunucu + ara sertifikalar (fullchain)
+sudo cp yama.key /etc/ssl/yama/yama.key
+sudo chmod 600 /etc/ssl/yama/yama.key
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
@@ -373,24 +375,24 @@ curl -sk -o /dev/null -w '%{http_code}\n' https://localhost/findings
 curl -sk -o /dev/null -w '%{http_code}\n' https://localhost/bootstrap.php
 
 # Zamanlayıcılar kurulu mu?
-systemctl list-timers 'gedik-*' --no-pager
+systemctl list-timers 'yama-*' --no-pager
 
 # İlk yedeği hemen alıp doğrulayın
-sudo systemctl start gedik-backup.service
-sudo sh -c 'cd /var/backups/gedik/$(ls -t /var/backups/gedik | head -1) && sha256sum -c SHA256SUMS'
+sudo systemctl start yama-backup.service
+sudo sh -c 'cd /var/backups/yama/$(ls -t /var/backups/yama | head -1) && sha256sum -c SHA256SUMS'
 ```
 
-Başka bir site de varsa `localhost` yerine `--domain` ile verdiğiniz adı kullanın: `curl -sk --resolve gedik.kurum.local:443:127.0.0.1 https://gedik.kurum.local/login`.
+Başka bir site de varsa `localhost` yerine `--domain` ile verdiğiniz adı kullanın: `curl -sk --resolve yama.kurum.local:443:127.0.0.1 https://yama.kurum.local/login`.
 
 ### Güncelleme
 
 Betik tekrar çalıştırılabilir: verilere dokunmaz, yalnızca kodu günceller ve bekleyen migration'ları uygular. Mevcut `config.php` korunur.
 
 ```bash
-sudo systemctl start gedik-backup.service      # önce yedek
-cd ~/gedik
+sudo systemctl start yama-backup.service      # önce yedek
+cd ~/yama
 git pull
-sudo ./deploy/install.sh --domain gedik.kurum.local
+sudo ./deploy/install.sh --domain yama.kurum.local
 ```
 
 Sürüm numarası sayfa altbilgisinde görünür.
@@ -419,7 +421,7 @@ Demoda 17 cihaz ve son üç ayın 11 taraması (Nessus, OpenVAS, Nmap, CSV) var.
 
 ### Aynı sunucuda başka site
 
-Gedik kendi Nginx sitesi, PHP-FPM havuzu, veritabanı ve sertifikasıyla kurulur; aynı sunucudaki başka bir siteye dokunmaz. Nginx gelen isteği adına göre doğru siteye yönlendirir, bu yüzden her site için ayrı bir `--domain` verin ve DNS ya da `hosts` kaydını buna göre açın. İki site aynı IP'yi paylaşabilir.
+Yama kendi Nginx sitesi, PHP-FPM havuzu, veritabanı ve sertifikasıyla kurulur; aynı sunucudaki başka bir siteye dokunmaz. Nginx gelen isteği adına göre doğru siteye yönlendirir, bu yüzden her site için ayrı bir `--domain` verin ve DNS ya da `hosts` kaydını buna göre açın. İki site aynı IP'yi paylaşabilir.
 
 Betik Nginx'in Ubuntu ile gelen varsayılan sitesini (`sites-enabled/default`) kapatır. O siteyi kullanıyorsanız kurulumdan sonra yeniden bağlayın.
 
@@ -427,33 +429,33 @@ Betik Nginx'in Ubuntu ile gelen varsayılan sitesini (`sites-enabled/default`) k
 
 | Yol | İçerik | Sahip / izin |
 |---|---|---|
-| `/opt/gedik` | Kod | `root`, uygulama yazamaz |
-| `/opt/gedik/public` | Web'e açık tek klasör | |
-| `/etc/gedik/config.php` | Veritabanı parolaları | `root:gedik` 640 |
-| `/var/lib/gedik/scans` | Ham tarama dosyaları (sıkıştırılmış) | `gedik` 750 |
-| `/var/lib/gedik/sessions` | Oturum dosyaları | `gedik` 750 |
-| `/var/backups/gedik` | Gece yedekleri (14 gün) | `root` 700 |
-| `/etc/ssl/gedik` | TLS sertifikası ve anahtarı | anahtar 600 |
+| `/opt/yama` | Kod | `root`, uygulama yazamaz |
+| `/opt/yama/public` | Web'e açık tek klasör | |
+| `/etc/yama/config.php` | Veritabanı parolaları | `root:yama` 640 |
+| `/var/lib/yama/scans` | Ham tarama dosyaları (sıkıştırılmış) | `yama` 750 |
+| `/var/lib/yama/sessions` | Oturum dosyaları | `yama` 750 |
+| `/var/backups/yama` | Gece yedekleri (14 gün) | `root` 700 |
+| `/etc/ssl/yama` | TLS sertifikası ve anahtarı | anahtar 600 |
 
 ### Yedek ve geri dönüş
 
-`gedik-backup.timer` her gece 03:15'te (Türkiye saati) veritabanını tetikleyicilerle birlikte döker, ham tarama dosyalarını paketler, `SHA256SUMS` dosyası üretir ve 14 günden eski yedekleri siler.
+`yama-backup.timer` her gece 03:15'te (Türkiye saati) veritabanını tetikleyicilerle birlikte döker, ham tarama dosyalarını paketler, `SHA256SUMS` dosyası üretir ve 14 günden eski yedekleri siler.
 
 ```bash
-systemctl list-timers 'gedik-*'
-journalctl -u gedik-backup.service -n 20
+systemctl list-timers 'yama-*'
+journalctl -u yama-backup.service -n 20
 ```
 
 Geri dönüş:
 
 ```bash
-cd /var/backups/gedik/YYYYMMDD-HHMMSS
+cd /var/backups/yama/YYYYMMDD-HHMMSS
 sha256sum -c SHA256SUMS
-gunzip -c gedik.sql.gz | sudo mariadb gedik
-sudo tar -C /var/lib/gedik -xf scans.tar
+gunzip -c yama.sql.gz | sudo mariadb yama
+sudo tar -C /var/lib/yama -xf scans.tar
 ```
 
-Yedekler aynı sunucuda durur. Sunucu kaybına karşı `/var/backups/gedik` klasörünü düzenli olarak başka bir yere kopyalayın. Tarama dosyaları cihaz adları, IP'ler ve açıklar içerir; yedeği şifreli bir yere koyun.
+Yedekler aynı sunucuda durur. Sunucu kaybına karşı `/var/backups/yama` klasörünü düzenli olarak başka bir yere kopyalayın. Tarama dosyaları cihaz adları, IP'ler ve açıklar içerir; yedeği şifreli bir yere koyun.
 
 ### Sorun giderme
 
@@ -476,7 +478,7 @@ Yedekler aynı sunucuda durur. Sunucu kaybına karşı `/var/backups/gedik` klas
 Yeni yönetici açmak için:
 
 ```bash
-sudo -u gedik php /opt/gedik/bin/create-user.php yeni@kurum.local "Ad Soyad" admin
+sudo -u yama php /opt/yama/bin/create-user.php yeni@kurum.local "Ad Soyad" admin
 ```
 
 Roller: `admin`, `editor`, `approver`, `viewer`.
@@ -500,17 +502,17 @@ Kademeler: **P1** ≥ 70, **P2** ≥ 50, **P3** ≥ 30, **P4** altı. Son tarih 
 Testler gerçek bir MariaDB veritabanında çalışır. Test veritabanını açın:
 
 ```sql
-CREATE DATABASE gedik_test CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
-CREATE USER 'gedik_test_migrate'@'127.0.0.1' IDENTIFIED BY 'migrate-test-pass';
-GRANT CREATE, ALTER, DROP, INDEX, REFERENCES, TRIGGER, SELECT, INSERT, UPDATE, DELETE ON gedik_test.* TO 'gedik_test_migrate'@'127.0.0.1';
-CREATE USER 'gedik_test_app'@'127.0.0.1' IDENTIFIED BY 'app-test-pass';
-GRANT SELECT, INSERT, UPDATE, DELETE ON gedik_test.* TO 'gedik_test_app'@'127.0.0.1';
+CREATE DATABASE yama_test CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
+CREATE USER 'yama_test_migrate'@'127.0.0.1' IDENTIFIED BY 'migrate-test-pass';
+GRANT CREATE, ALTER, DROP, INDEX, REFERENCES, TRIGGER, SELECT, INSERT, UPDATE, DELETE ON yama_test.* TO 'yama_test_migrate'@'127.0.0.1';
+CREATE USER 'yama_test_app'@'127.0.0.1' IDENTIFIED BY 'app-test-pass';
+GRANT SELECT, INSERT, UPDATE, DELETE ON yama_test.* TO 'yama_test_app'@'127.0.0.1';
 ```
 
 Çalıştırın:
 
 ```bash
-GEDIK_CONFIG=tests/config.test.php php tests/run.php
+YAMA_CONFIG=tests/config.test.php php tests/run.php
 ```
 
 127 test: dört ayrıştırıcı (örnek Nessus, OpenVAS, Nmap ve CSV dosyalarıyla), puanlama ve son tarih, bulgu yaşam döngüsü (yeni → giderildi → yeniden açıldı), kaydetmeden önce ön izleme, KEV ve EPSS yükleme, istisna onayı, veritabanı kuralları, CSV formül kaçışı, TOTP ve tüm sayfaların açılması. GitHub Actions her push'ta testleri çalıştırır ve kurulum betiğini temiz bir Ubuntu 24.04'te dener.

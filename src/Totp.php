@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 /** RFC 6238 TOTP (SHA-1, 30 sn, 6 hane) — harici kütüphane yok. */
 final class Totp
@@ -55,7 +55,7 @@ final class Totp
         return null;
     }
 
-    public static function uri(string $secret, string $account, string $issuer = 'Gedik'): string
+    public static function uri(string $secret, string $account, string $issuer = 'Yama'): string
     {
         return 'otpauth://totp/' . rawurlencode("$issuer:$account") . '?secret=' . $secret
             . '&issuer=' . rawurlencode($issuer) . '&algorithm=SHA1&digits=6&period=30';

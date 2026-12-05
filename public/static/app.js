@@ -1,4 +1,4 @@
-// Gedik — küçük ilerletmeler. Uygulama JavaScript kapalıyken de çalışır.
+// Yama — küçük ilerletmeler. Uygulama JavaScript kapalıyken de çalışır.
 'use strict';
 
 document.addEventListener('click', (ev) => {
@@ -27,7 +27,7 @@ document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     const d = document.documentElement;
     const dark = d.dataset.theme ? d.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     d.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('gedik-theme', d.dataset.theme); } catch (e) { /* yok say */ }
+    try { localStorage.setItem('yama-theme', d.dataset.theme); } catch (e) { /* yok say */ }
   });
 });
 

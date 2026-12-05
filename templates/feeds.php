@@ -1,6 +1,6 @@
 <?php
-use Gedik\Auth;
-use Gedik\Feeds;
+use Yama\Auth;
+use Yama\Feeds;
 ?>
 <div class="page-head">
   <div>

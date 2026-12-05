@@ -1,9 +1,9 @@
 [Unit]
-Description=Gedik - veritabani yedegi
+Description=Yama - veritabani yedegi
 After=mariadb.service
 
 [Service]
 Type=oneshot
-ExecStart=/opt/gedik/deploy/backup.sh
+ExecStart=/opt/yama/deploy/backup.sh
 Nice=10
 IOSchedulingClass=idle

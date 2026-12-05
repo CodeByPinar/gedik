@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/bootstrap.php';
 
-use Gedik\Db;
+use Yama\Db;
 
 if (PHP_SAPI !== 'cli') {
     exit(1);

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Gedik — Ubuntu Server 24.04 LTS kurulum betiği.
+# Yama — Ubuntu Server 24.04 LTS kurulum betiği.
 #
 # Temiz bir Ubuntu 24.04 üzerinde Nginx + PHP-FPM 8.3 + MariaDB kurar,
-# Gedik'i /opt/gedik altına yerleştirir ve ilk yönetici hesabını açar.
+# Yama'yı /opt/yama altına yerleştirir ve ilk yönetici hesabını açar.
 # İdempotenttir: tekrar çalıştırmak mevcut kurulumu bozmaz, yalnızca
 # kodu günceller ve bekleyen migration'ları uygular.
 #
 # Kullanım (depo klasöründen):
-#   sudo ./deploy/install.sh --domain gedik.kurum.local --admin-email ben@kurum.local
+#   sudo ./deploy/install.sh --domain yama.kurum.local --admin-email ben@kurum.local
 #
 # Seçenekler:
 #   --domain ADI         Nginx server_name (varsayılan: sunucunun adı)
@@ -19,12 +19,12 @@
 
 set -euo pipefail
 
-APP_DIR=/opt/gedik
-CONF_DIR=/etc/gedik
-DATA_DIR=/var/lib/gedik
-BACKUP_DIR=/var/backups/gedik
-APP_USER=gedik
-DB_NAME=gedik
+APP_DIR=/opt/yama
+CONF_DIR=/etc/yama
+DATA_DIR=/var/lib/yama
+BACKUP_DIR=/var/backups/yama
+APP_USER=yama
+DB_NAME=yama
 PHP_VER=8.3
 
 DOMAIN="$(hostname -f 2>/dev/null || hostname)"
@@ -56,7 +56,7 @@ die()  { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
 [[ $EUID -eq 0 ]] || die "root olarak çalıştırın: sudo $0"
 . /etc/os-release
 [[ "${ID}" == "ubuntu" && "${VERSION_ID}" == "24.04" ]] || warn "Ubuntu 24.04 bekleniyordu, bulunan: ${PRETTY_NAME}. Devam ediliyor."
-[[ -f "$SRC_DIR/public/index.php" ]] || die "Gedik kaynak kodu bulunamadı: $SRC_DIR"
+[[ -f "$SRC_DIR/public/index.php" ]] || die "Yama kaynak kodu bulunamadı: $SRC_DIR"
 HAS_SYSTEMD=0; [[ -d /run/systemd/system ]] && HAS_SYSTEMD=1
 
 # --------------------------------------------------------------------- Paketler
@@ -99,8 +99,8 @@ if [[ ! -f "$CONF_DIR/config.php" ]]; then
 <?php
 // install.sh tarafından üretildi: $(date -Iseconds)
 return [
-    'db' => ['dsn' => 'mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=$DB_NAME;charset=utf8mb4', 'user' => 'gedik_app', 'pass' => '$APP_PASS'],
-    'db_migrate' => ['dsn' => 'mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=$DB_NAME;charset=utf8mb4', 'user' => 'gedik_migrate', 'pass' => '$MIG_PASS'],
+    'db' => ['dsn' => 'mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=$DB_NAME;charset=utf8mb4', 'user' => 'yama_app', 'pass' => '$APP_PASS'],
+    'db_migrate' => ['dsn' => 'mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=$DB_NAME;charset=utf8mb4', 'user' => 'yama_migrate', 'pass' => '$MIG_PASS'],
     'secure_cookies' => $([[ $TLS -eq 1 ]] && echo true || echo false),
     'debug' => false,
     'app_url' => '$SCHEME://$DOMAIN',
@@ -121,24 +121,24 @@ php "$APP_DIR/bin/migrate.php"
 
 # --------------------------------------------------------------------- PHP-FPM
 say "PHP-FPM havuzu"
-install -m 0644 "$SRC_DIR/deploy/php-fpm/gedik.conf" "/etc/php/$PHP_VER/fpm/pool.d/gedik.conf"
+install -m 0644 "$SRC_DIR/deploy/php-fpm/yama.conf" "/etc/php/$PHP_VER/fpm/pool.d/yama.conf"
 svc enable php${PHP_VER}-fpm; svc restart php${PHP_VER}-fpm
 
 # --------------------------------------------------------------------- Nginx + TLS
 say "Nginx"
-if [[ $TLS -eq 1 && ! -f /etc/ssl/gedik/gedik.crt ]]; then
-  install -d -m 0755 /etc/ssl/gedik
+if [[ $TLS -eq 1 && ! -f /etc/ssl/yama/yama.crt ]]; then
+  install -d -m 0755 /etc/ssl/yama
   openssl req -x509 -newkey rsa:3072 -sha256 -days 825 -nodes \
-    -keyout /etc/ssl/gedik/gedik.key -out /etc/ssl/gedik/gedik.crt \
+    -keyout /etc/ssl/yama/yama.key -out /etc/ssl/yama/yama.crt \
     -subj "/CN=$DOMAIN" -addext "subjectAltName=DNS:$DOMAIN,DNS:localhost,IP:127.0.0.1" 2>/dev/null
-  chmod 0600 /etc/ssl/gedik/gedik.key
+  chmod 0600 /etc/ssl/yama/yama.key
   echo "    Kendinden imzalı sertifika üretildi. Alan adınız varsa: certbot --nginx -d $DOMAIN"
 fi
-NGINX_TEMPLATE="$SRC_DIR/deploy/nginx/gedik.conf"
-[[ $TLS -eq 0 ]] && NGINX_TEMPLATE="$SRC_DIR/deploy/nginx/gedik-http.conf"
-install -m 0644 "$SRC_DIR/deploy/nginx/gedik-common.conf" /etc/nginx/snippets/gedik-common.conf
-sed "s/__DOMAIN__/$DOMAIN/g" "$NGINX_TEMPLATE" > /etc/nginx/sites-available/gedik.conf
-ln -sf /etc/nginx/sites-available/gedik.conf /etc/nginx/sites-enabled/gedik.conf
+NGINX_TEMPLATE="$SRC_DIR/deploy/nginx/yama.conf"
+[[ $TLS -eq 0 ]] && NGINX_TEMPLATE="$SRC_DIR/deploy/nginx/yama-http.conf"
+install -m 0644 "$SRC_DIR/deploy/nginx/yama-common.conf" /etc/nginx/snippets/yama-common.conf
+sed "s/__DOMAIN__/$DOMAIN/g" "$NGINX_TEMPLATE" > /etc/nginx/sites-available/yama.conf
+ln -sf /etc/nginx/sites-available/yama.conf /etc/nginx/sites-enabled/yama.conf
 rm -f /etc/nginx/sites-enabled/default
 nginx -t -q
 svc enable nginx; svc restart nginx
@@ -148,7 +148,7 @@ if [[ $HAS_SYSTEMD -eq 1 ]]; then
   say "systemd zamanlayıcıları"
   install -m 0644 "$SRC_DIR"/deploy/systemd/*.service "$SRC_DIR"/deploy/systemd/*.timer /etc/systemd/system/
   systemctl daemon-reload
-  systemctl enable --now gedik-backup.timer gedik-daily.timer
+  systemctl enable --now yama-backup.timer yama-daily.timer
 else
   warn "systemd yok (konteyner?); zamanlayıcılar atlandı."
 fi

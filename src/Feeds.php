@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 /**
  * CISA KEV (JSON) ve FIRST EPSS (CSV, .gz olabilir) dosyalarını içe aktarır.
@@ -23,7 +23,7 @@ final class Feeds
         }
         $rows = [];
         foreach ($j['vulnerabilities'] as $v) {
-            $cve = Gedik::normalizeCve((string) ($v['cveID'] ?? ''));
+            $cve = Yama::normalizeCve((string) ($v['cveID'] ?? ''));
             $added = (string) ($v['dateAdded'] ?? '');
             if ($cve === null || !is_date($added)) {
                 continue;
@@ -67,7 +67,7 @@ final class Feeds
             if (count($c) < 3 || !is_numeric($c[1]) || !is_numeric($c[2])) {
                 continue; // başlık satırı
             }
-            if (($cve = Gedik::normalizeCve($c[0])) !== null) {
+            if (($cve = Yama::normalizeCve($c[0])) !== null) {
                 $rows[] = [$cve, max(0, min(1, (float) $c[1])), max(0, min(1, (float) $c[2]))];
             }
         }

@@ -1,4 +1,4 @@
--- Gedik — zafiyet yönetimi. Çekirdek şema (kullanıcılar, ayarlar, denetim izi).
+-- Yama — zafiyet yönetimi. Çekirdek şema (kullanıcılar, ayarlar, denetim izi).
 -- MariaDB 10.11+ (Ubuntu 24.04 deposundaki sürüm).
 --
 -- İş kuralları uygulama kodunda değil, tetikleyicilerde yaşar (002, 004).
@@ -65,7 +65,7 @@ CREATE TABLE audit_log (
 ) ENGINE=InnoDB;
 
 -- SLA: önem derecesine göre gün. İnternete açık varlıkta süre yarıya iner;
--- KEV listesindeki açıkta en fazla sla_kev gün verilir (src/Gedik.php).
+-- KEV listesindeki açıkta en fazla sla_kev gün verilir (src/Yama.php).
 INSERT INTO settings (k, v) VALUES
   ('org_name', 'Kurum adı'),
   ('require_2fa', '0'),

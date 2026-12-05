@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 /** Sabit listeler, SLA ve öncelik hesabı. */
-final class Gedik
+final class Yama
 {
     public const SEVERITIES = [
         'critical' => 'Kritik',

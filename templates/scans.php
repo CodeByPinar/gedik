@@ -1,6 +1,6 @@
 <?php
-use Gedik\Auth;
-use Gedik\Gedik;
+use Yama\Auth;
+use Yama\Yama;
 ?>
 <div class="page-head">
   <div>
@@ -21,7 +21,7 @@ use Gedik\Gedik;
       <tr>
         <td><a class="code" href="/scans/<?= e($s['code']) ?>"><?= e($s['code']) ?></a></td>
         <td><?= e($s['name']) ?><div class="small muted"><?= e($s['file_name']) ?></div></td>
-        <td class="small"><?= e(Gedik::SCANNERS[$s['scanner']]) ?></td>
+        <td class="small"><?= e(Yama::SCANNERS[$s['scanner']]) ?></td>
         <td class="small nowrap"><?= e(fmt_date($s['scanned_at'], true)) ?></td>
         <td class="num"><?= (int) $s['host_n'] ?></td>
         <td class="num"><?= (int) $s['finding_n'] ?></td>

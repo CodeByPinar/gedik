@@ -6,12 +6,12 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/bootstrap.php';
 
-use Gedik\Auth;
-use Gedik\Config;
-use Gedik\Csrf;
-use Gedik\Db;
-use Gedik\HttpError;
-use Gedik\View;
+use Yama\Auth;
+use Yama\Config;
+use Yama\Csrf;
+use Yama\Db;
+use Yama\HttpError;
+use Yama\View;
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
@@ -57,7 +57,7 @@ try {
     http_response_code($e->status);
     echo View::render('error', ['title' => 'Hata', 'status' => $e->status, 'message' => $e->getMessage()]);
 } catch (\Throwable $e) {
-    error_log('[gedik] ' . $e);
+    error_log('[yama] ' . $e);
     http_response_code(500);
     $msg = Config::get('debug') ? $e->getMessage() . "\n" . $e->getTraceAsString() : 'Beklenmeyen bir hata oluştu. Ayrıntı sunucu günlüğünde.';
     try {

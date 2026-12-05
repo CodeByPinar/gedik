@@ -1,5 +1,5 @@
 <?php
-use Gedik\Gedik;
+use Yama\Yama;
 $sevTotal = array_sum($p['sev']);
 ?>
 <p class="crumbs"><a href="/scans">Taramalar</a> / Yeni</p>
@@ -10,7 +10,7 @@ $sevTotal = array_sum($p['sev']);
 
 <section class="step">
   <h2>3. Kaydedilirse ne olacak?</h2>
-  <p class="step-help"><b><?= e($p['file_name']) ?></b> · <?= e(Gedik::SCANNERS[$p['scanner']]) ?> · tarama zamanı <?= e(fmt_date($p['scanned_at'], true)) ?> · "<?= e($p['name']) ?>"</p>
+  <p class="step-help"><b><?= e($p['file_name']) ?></b> · <?= e(Yama::SCANNERS[$p['scanner']]) ?> · tarama zamanı <?= e(fmt_date($p['scanned_at'], true)) ?> · "<?= e($p['name']) ?>"</p>
 
   <?php if ($p['older']): ?>
     <div class="help-box"><p><b>Bu dosya daha eski.</b> Aynı araçla <?= e(fmt_date($p['latest'], true)) ?> tarihli bir tarama zaten var. Eski dosya yeni bilgilerin üzerine yazmaz; yalnızca o güne ait kayıt olarak eklenir.</p></div>

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 final class Assets
 {
@@ -149,10 +149,10 @@ final class Assets
             'hostname'      => $host ?: null,
             'ip'            => $ip ?: null,
             'os'            => str_or_null($in['os'] ?? null, 200),
-            'asset_type'    => $req('asset_type', Gedik::ASSET_TYPES, 'Varlık türü'),
-            'environment'   => $req('environment', Gedik::ENVIRONMENTS, 'Ortam'),
+            'asset_type'    => $req('asset_type', Yama::ASSET_TYPES, 'Varlık türü'),
+            'environment'   => $req('environment', Yama::ENVIRONMENTS, 'Ortam'),
             'criticality'   => $crit,
-            'exposure'      => $req('exposure', Gedik::EXPOSURES, 'Açıklık'),
+            'exposure'      => $req('exposure', Yama::EXPOSURES, 'Açıklık'),
             'department_id' => id_or_null($in['department_id'] ?? null),
             'owner_id'      => id_or_null($in['owner_id'] ?? null),
             'notes'         => str_or_null($in['notes'] ?? null, 4000),

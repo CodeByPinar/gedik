@@ -50,7 +50,7 @@ ul.tight li { margin: .6mm 0; }
   .doc { box-shadow: none; margin: 0; padding: 0; max-width: none; }
   .grid thead th, .grid .group-row th, .watermark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
-/* Gedik */
+/* Yama */
 .trend-chart { width: 100%; max-height: 62mm; }
 .trend-chart .grid { stroke: #d9dde4; }
 .trend-chart .axis { fill: #666; font-size: 10px; }

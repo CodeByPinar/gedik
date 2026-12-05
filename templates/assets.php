@@ -1,6 +1,6 @@
 <?php
-use Gedik\Auth;
-use Gedik\Gedik;
+use Yama\Auth;
+use Yama\Yama;
 ?>
 <div class="page-head">
   <div>
@@ -15,8 +15,8 @@ use Gedik\Gedik;
 
 <form class="filters" method="get" action="/assets">
   <input type="search" name="q" value="<?= e($f['q']) ?>" placeholder="Kod, ad, IP, işletim sistemi">
-  <select name="exposure"><?= options(Gedik::EXPOSURES, $f['exposure'], 'Tüm ağlar') ?></select>
-  <select name="asset_type"><?= options(Gedik::ASSET_TYPES, $f['asset_type'], 'Tüm türler') ?></select>
+  <select name="exposure"><?= options(Yama::EXPOSURES, $f['exposure'], 'Tüm ağlar') ?></select>
+  <select name="asset_type"><?= options(Yama::ASSET_TYPES, $f['asset_type'], 'Tüm türler') ?></select>
   <select name="department_id"><?= options(id_map($depts), $f['department_id'], 'Tüm birimler') ?></select>
   <label class="check"><input type="checkbox" name="active" value="0"<?= $f['active'] === '0' ? ' checked' : '' ?>> Pasifler dahil</label>
   <button class="btn">Süz</button>
@@ -33,8 +33,8 @@ use Gedik\Gedik;
       <tr class="<?= $a['is_active'] ? '' : 'muted' ?>">
         <td><a href="/assets/<?= e($a['code']) ?>"><?= e($a['hostname'] ?: $a['ip']) ?></a>
           <div class="small muted"><span class="code"><?= e($a['code']) ?></span> <?= e($a['hostname'] ? $a['ip'] : '') ?> <?= e(mb_strimwidth((string) $a['os'], 0, 40, '…')) ?></div></td>
-        <td class="small"><?= e(Gedik::ASSET_TYPES[$a['asset_type']]) ?><div class="muted"><?= e(Gedik::ENVIRONMENTS[$a['environment']]) ?></div></td>
-        <td><?= $a['exposure'] === 'internal' ? '<span class="small muted">' . e(Gedik::EXPOSURES['internal']) . '</span>' : '<span class="chip">' . e(Gedik::EXPOSURES[$a['exposure']]) . '</span>' ?></td>
+        <td class="small"><?= e(Yama::ASSET_TYPES[$a['asset_type']]) ?><div class="muted"><?= e(Yama::ENVIRONMENTS[$a['environment']]) ?></div></td>
+        <td><?= $a['exposure'] === 'internal' ? '<span class="small muted">' . e(Yama::EXPOSURES['internal']) . '</span>' : '<span class="chip">' . e(Yama::EXPOSURES[$a['exposure']]) . '</span>' ?></td>
         <td class="num"><?= (int) $a['criticality'] ?></td>
         <td class="small"><?= e($a['department_name'] ?? '—') ?></td>
         <td class="nowrap"><?= sev_bar(['critical' => (int) $a['crit_n'], 'high' => (int) $a['high_n'], 'medium' => (int) $a['med_n'], 'low' => (int) $a['low_n']]) ?>

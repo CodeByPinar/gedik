@@ -1,7 +1,7 @@
 <?php
-use Gedik\Auth;
-use Gedik\Findings;
-use Gedik\Gedik;
+use Yama\Auth;
+use Yama\Findings;
+use Yama\Yama;
 $tabs = ['active' => 'Açık', 'risk_accepted' => 'Risk kabul', 'false_positive' => 'Hatalı tespit', 'fixed' => 'Giderildi', 'all' => 'Tümü'];
 $qs = static function (array $over) use ($f): string {
     $q = array_filter(array_merge($f, $over), static fn ($v) => $v !== '' && $v !== null);
@@ -34,9 +34,9 @@ foreach ($rows as $r) {
 <form class="filters" method="get" action="/findings">
   <input type="hidden" name="status" value="<?= e($f['status']) ?>">
   <input type="search" name="q" value="<?= e($f['q']) ?>" placeholder="CVE, zafiyet, IP, ad, iş kaydı">
-  <select name="severity"><?= options(Gedik::SEVERITIES, $f['severity'], 'Tüm önem dereceleri') ?></select>
+  <select name="severity"><?= options(Yama::SEVERITIES, $f['severity'], 'Tüm önem dereceleri') ?></select>
   <select name="tier"><?= options(['P1' => 'P1', 'P2' => 'P2', 'P3' => 'P3', 'P4' => 'P4'], $f['tier'], 'Tüm öncelikler') ?></select>
-  <select name="exposure"><?= options(Gedik::EXPOSURES, $f['exposure'], 'Tüm ağlar') ?></select>
+  <select name="exposure"><?= options(Yama::EXPOSURES, $f['exposure'], 'Tüm ağlar') ?></select>
   <select name="department_id"><?= options(id_map($depts), $f['department_id'], 'Tüm birimler') ?></select>
   <select name="assignee"><?= user_options(id_or_null($f['assignee']), true, 'Tüm sorumlular') ?><option value="none"<?= $f['assignee'] === 'none' ? ' selected' : '' ?>>Sorumlusu yok</option></select>
   <label class="check"><input type="checkbox" name="kev" value="1"<?= $f['kev'] === '1' ? ' checked' : '' ?>> Saldırıda kullanılanlar</label>
@@ -83,7 +83,7 @@ foreach ($rows as $r) {
         <td><a href="/findings/<?= (int) $r['id'] ?>"><?= e($r['title']) ?></a>
           <div class="small muted"><?= $r['kev'] ? '<span class="chip chip-kev" title="Saldırganların şu anda kullandığı bilinen açık (CISA KEV listesi)">Saldırıda kullanılıyor</span> ' : '' ?><?= $r['epss'] !== null && $r['epss'] >= 0.1 ? '<span class="chip" title="30 gün içinde saldırıda kullanılma olasılığı (EPSS)">olasılık %' . e(number_format($r['epss'] * 100, 0)) . '</span> ' : '' ?><?= e(mb_strimwidth((string) $r['cves'], 0, 60, '…')) ?></div></td>
         <td class="small"><a class="code" href="/assets/<?= e($r['asset_code']) ?>"><?= e($r['hostname'] ?: $r['ip']) ?></a>
-          <div class="muted"><?= e($r['hostname'] ? $r['ip'] : '') ?><?= $r['exposure'] !== 'internal' ? ' <span class="chip">' . e(Gedik::EXPOSURES[$r['exposure']]) . '</span>' : '' ?></div></td>
+          <div class="muted"><?= e($r['hostname'] ? $r['ip'] : '') ?><?= $r['exposure'] !== 'internal' ? ' <span class="chip">' . e(Yama::EXPOSURES[$r['exposure']]) . '</span>' : '' ?></div></td>
         <td class="small nowrap"><?= $r['port'] ? (int) $r['port'] . '/' . e($r['protocol']) : '—' ?></td>
         <td class="small nowrap"><?= e(fmt_date($r['first_seen'])) ?><?= (int) $r['reopened_n'] ? '<div class="warn-text">' . (int) $r['reopened_n'] . '× yeniden açıldı</div>' : '' ?></td>
         <td class="small nowrap"><?= $r['active'] ? due_cell($r['due_date'], $r['days_left']) : ($r['status'] === 'fixed' ? '<span class="ok-text">' . e(fmt_date($r['fixed_at'])) . '</span>' : '—') ?></td>

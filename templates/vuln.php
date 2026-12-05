@@ -1,12 +1,12 @@
 <?php
-use Gedik\Gedik;
+use Yama\Yama;
 $active = array_filter($rows, static fn ($r) => $r['active']);
 ?>
 <p class="crumbs"><a href="/findings">Bulgular</a> / Zafiyet</p>
 <div class="page-head">
   <div>
     <h1><?= e($v['title']) ?></h1>
-    <p class="muted"><?= e(Gedik::SCANNERS[$v['scanner']] ?? $v['scanner']) ?> <?= e($v['plugin_id']) ?> · <?= count($active) ?> açık, <?= count($rows) ?> toplam bulgu</p>
+    <p class="muted"><?= e(Yama::SCANNERS[$v['scanner']] ?? $v['scanner']) ?> <?= e($v['plugin_id']) ?> · <?= count($active) ?> açık, <?= count($rows) ?> toplam bulgu</p>
   </div>
   <div class="head-badges"><?= sev_badge($v['severity'], $v['cvss3']) ?></div>
 </div>
@@ -43,7 +43,7 @@ $active = array_filter($rows, static fn ($r) => $r['active']);
       <?php foreach ($rows as $r): ?>
         <tr class="<?= $r['days_left'] !== null && $r['days_left'] < 0 ? 'row-crit' : '' ?>">
           <td><a href="/findings/<?= (int) $r['id'] ?>"><?= e($r['hostname'] ?: $r['ip']) ?></a> <span class="muted small"><?= e($r['hostname'] ? $r['ip'] : '') ?></span>
-            <?= $r['exposure'] !== 'internal' ? ' <span class="chip">' . e(Gedik::EXPOSURES[$r['exposure']]) . '</span>' : '' ?></td>
+            <?= $r['exposure'] !== 'internal' ? ' <span class="chip">' . e(Yama::EXPOSURES[$r['exposure']]) . '</span>' : '' ?></td>
           <td class="small nowrap"><?= $r['port'] ? (int) $r['port'] . '/' . e($r['protocol']) : '—' ?></td>
           <td><?= tier_badge($r['tier'], $r['priority']) ?></td>
           <td class="small nowrap"><?= e(fmt_date($r['first_seen'])) ?></td>

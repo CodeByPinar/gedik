@@ -1,5 +1,5 @@
 <?php
-use Gedik\Gedik;
+use Yama\Yama;
 $v = static fn (string $k, string $d = '') => (string) ($a[$k] ?? $d);
 $action = $a ? '/assets/' . $a['code'] : '/assets';
 $exposures = [
@@ -22,7 +22,7 @@ $exposures = [
       <label>IP adresi <input name="ip" value="<?= e($v('ip')) ?>" maxlength="45" placeholder="10.0.0.10"></label>
     </div>
     <div class="row">
-      <label>Türü <select name="asset_type" required><?= options(Gedik::ASSET_TYPES, $v('asset_type', 'server')) ?></select></label>
+      <label>Türü <select name="asset_type" required><?= options(Yama::ASSET_TYPES, $v('asset_type', 'server')) ?></select></label>
       <label>İşletim sistemi <input name="os" value="<?= e($v('os')) ?>" maxlength="200" placeholder="Ör. Windows Server 2019"></label>
     </div>
   </fieldset>
@@ -35,8 +35,8 @@ $exposures = [
       <?php endforeach; ?>
     </div>
     <div class="row">
-      <label>İş için önemi <select name="criticality" required><?= options(Gedik::CRITICALITY, $v('criticality', '3')) ?></select></label>
-      <label>Ortam <select name="environment" required><?= options(Gedik::ENVIRONMENTS, $v('environment', 'prod')) ?></select></label>
+      <label>İş için önemi <select name="criticality" required><?= options(Yama::CRITICALITY, $v('criticality', '3')) ?></select></label>
+      <label>Ortam <select name="environment" required><?= options(Yama::ENVIRONMENTS, $v('environment', 'prod')) ?></select></label>
     </div>
     <p class="step-help">Önem: bu sistem durursa ya da verisi sızarsa kurum ne kadar etkilenir? Muhasebe veya müşteri verisi tutan sistemler genelde 4–5, bir test sunucusu 1–2'dir. Önem, açıkların sıralamasını etkiler.</p>
   </fieldset>

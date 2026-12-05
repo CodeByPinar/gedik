@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
-use Gedik\Import\CsvImport;
-use Gedik\Import\Nessus;
-use Gedik\Import\Nmap;
-use Gedik\Import\OpenVas;
-use Gedik\Import\Parsed;
+use Yama\Import\CsvImport;
+use Yama\Import\Nessus;
+use Yama\Import\Nmap;
+use Yama\Import\OpenVas;
+use Yama\Import\Parsed;
 
 /**
  * Tarama dosyasını içe aktarır ve bulguların yaşam döngüsünü yürütür:
@@ -69,7 +69,7 @@ final class Scans
             throw new \DomainException('Dosya boş.');
         }
         $scanner = $scanner === 'auto' ? self::detect($path, $fileName) : $scanner;
-        if (!isset(Gedik::SCANNERS[$scanner])) {
+        if (!isset(Yama::SCANNERS[$scanner])) {
             throw new \DomainException('Geçersiz tarayıcı türü.');
         }
         $sha = hash_file('sha256', $path);
@@ -82,7 +82,7 @@ final class Scans
         }
         $scannedAt = datetime_or_null($opt['scanned_at'] ?? null) ?? $parsed->scannedAt ?? date('Y-m-d H:i:s');
         $closeMissing = $scanner === 'nessus' || $scanner === 'openvas' || ($scanner === 'csv' && ($opt['close_missing'] ?? '') === '1');
-        $name = str_or_null($opt['name'] ?? null, 200) ?? (Gedik::SCANNERS[$scanner] . ' · ' . date('d.m.Y', strtotime($scannedAt)));
+        $name = str_or_null($opt['name'] ?? null, 200) ?? (Yama::SCANNERS[$scanner] . ' · ' . date('d.m.Y', strtotime($scannedAt)));
 
         $code = Db::tx(static function () use ($parsed, $scanner, $sha, $path, $fileName, $scannedAt, $closeMissing, $name, $opt, $dryRun) {
             $assetsBefore = (int) Db::value('SELECT COUNT(*) FROM assets');
@@ -237,7 +237,7 @@ final class Scans
         $r = Db::one(
             'SELECT v.severity, a.exposure, EXISTS (SELECT 1 FROM vuln_cves vc JOIN kev k ON k.cve = vc.cve WHERE vc.vuln_id = v.id) AS kev
                FROM vulns v, assets a WHERE v.id = ? AND a.id = ?', [$vulnId, $assetId]);
-        return Gedik::dueDate($at, $r['severity'], $r['exposure'], (int) $r['kev'] === 1);
+        return Yama::dueDate($at, $r['severity'], $r['exposure'], (int) $r['kev'] === 1);
     }
 
     /** Ham dosyayı (sıkıştırılmış) saklar; denetimde özet ile doğrulanabilir. */

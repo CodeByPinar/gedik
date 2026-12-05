@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-use \Gedik\Csrf;
-use \Gedik\Gedik;
+use \Yama\Csrf;
+use \Yama\Yama;
 
 function e(mixed $value): string
 {
@@ -34,7 +34,7 @@ function csrf_field(): string
 
 function abort(int $code, string $message = ''): never
 {
-    throw new \Gedik\HttpError($code, $message);
+    throw new \Yama\HttpError($code, $message);
 }
 
 function post(string $key, string $default = ''): string
@@ -86,7 +86,7 @@ function setting(string $key, string $default = ''): string
     $cache = &settings_cache();
     if ($cache === null) {
         $cache = [];
-        foreach (\Gedik\Db::all('SELECT k, v FROM settings') as $row) {
+        foreach (\Yama\Db::all('SELECT k, v FROM settings') as $row) {
             $cache[$row['k']] = $row['v'];
         }
     }
@@ -121,7 +121,7 @@ function guard(callable $fn, string $back): never
     } catch (\DomainException $e) {
         flash('error', $e->getMessage());
     } catch (\PDOException $e) {
-        $msg = \Gedik\Db::ruleViolation($e);
+        $msg = \Yama\Db::ruleViolation($e);
         if ($msg === null) {
             throw $e;
         }
@@ -138,7 +138,7 @@ function id_or_null(mixed $v): ?int
 function active_users(): array
 {
     static $u = null;
-    return $u ??= \Gedik\Db::all('SELECT id, name, email, role FROM users WHERE is_active = 1 ORDER BY name');
+    return $u ??= \Yama\Db::all('SELECT id, name, email, role FROM users WHERE is_active = 1 ORDER BY name');
 }
 
 function user_options(?int $selected, bool $blank = true, string $blankLabel = '—'): string
@@ -183,8 +183,8 @@ function status_badge(string $kind, ?string $status): string
         'scan'      => ['importing' => 'part', 'done' => 'ok'],
     ];
     $labels = match ($kind) {
-        'finding'   => Gedik::STATUSES,
-        'exception' => Gedik::EXCEPTION_STATUSES,
+        'finding'   => Yama::STATUSES,
+        'exception' => Yama::EXCEPTION_STATUSES,
         'scan'      => ['importing' => 'Aktarılıyor', 'done' => 'Tamam'],
         default     => [],
     };
@@ -198,7 +198,7 @@ function status_badge(string $kind, ?string $status): string
 /** Önem derecesi rozeti (CVSS ile). */
 function sev_badge(string $sev, mixed $cvss = null): string
 {
-    return '<span class="sev sev-' . e($sev) . '">' . e(Gedik::SEVERITIES[$sev] ?? $sev)
+    return '<span class="sev sev-' . e($sev) . '">' . e(Yama::SEVERITIES[$sev] ?? $sev)
         . ($cvss !== null && $cvss !== '' ? ' <b>' . e(number_format((float) $cvss, 1)) . '</b>' : '') . '</span>';
 }
 
@@ -406,7 +406,7 @@ function trend_svg(array $points): string
             $y -= $bh;
             $total += $v;
             $svg .= '<rect class="s-' . $sev . '" x="' . round($x, 1) . '" y="' . round($y, 1) . '" width="' . round($bw * 0.64, 1) . '" height="' . round($bh, 1) . '"><title>'
-                . e(fmt_date($p['date']) . ' · ' . Gedik::SEVERITIES[$sev] . ': ' . $v) . '</title></rect>';
+                . e(fmt_date($p['date']) . ' · ' . Yama::SEVERITIES[$sev] . ': ' . $v) . '</title></rect>';
         }
         if ($i % 2 === ($n - 1) % 2) {
             $svg .= '<text class="axis" x="' . round($x + $bw * 0.32, 1) . '" y="' . ($h + 16) . '" text-anchor="middle">' . e(date('d.m', strtotime($p['date']))) . '</text>';

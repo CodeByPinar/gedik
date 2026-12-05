@@ -1,13 +1,13 @@
 <?php
-use Gedik\Auth;
-use Gedik\Gedik;
+use Yama\Auth;
+use Yama\Yama;
 $canEdit = Auth::can('edit') && $f['active'];
 ?>
 <p class="crumbs"><a href="/findings">Bulgular</a> / <a href="/assets/<?= e($f['asset_code']) ?>"><?= e($f['hostname'] ?: $f['ip']) ?></a></p>
 <div class="page-head">
   <div>
     <h1><span class="code">#<?= (int) $f['id'] ?></span> <?= e($f['title']) ?></h1>
-    <p class="muted"><?= e(Gedik::SCANNERS[$f['scanner']] ?? $f['scanner']) ?> <?= e($f['plugin_id']) ?> · <?= e($f['hostname'] ?: '') ?> <?= e($f['ip'] ?? '') ?><?= $f['port'] ? ' · ' . (int) $f['port'] . '/' . e($f['protocol']) . ($f['service'] ? ' (' . e($f['service']) . ')' : '') : '' ?></p>
+    <p class="muted"><?= e(Yama::SCANNERS[$f['scanner']] ?? $f['scanner']) ?> <?= e($f['plugin_id']) ?> · <?= e($f['hostname'] ?: '') ?> <?= e($f['ip'] ?? '') ?><?= $f['port'] ? ' · ' . (int) $f['port'] . '/' . e($f['protocol']) . ($f['service'] ? ' (' . e($f['service']) . ')' : '') : '' ?></p>
   </div>
   <div class="head-badges">
     <?= tier_badge($f['tier'], $f['priority']) ?> <?= sev_badge($f['severity'], $f['cvss3']) ?> <?= status_badge('finding', $f['status']) ?>
@@ -58,7 +58,7 @@ $canEdit = Auth::can('edit') && $f['active'];
       <ol class="timeline">
         <?php foreach ($events as $ev): ?>
           <li><span class="muted small"><?= e(fmt_date($ev['at'], true)) ?></span>
-            <b><?= e(Gedik::EVENT_KINDS[$ev['kind']]) ?></b>
+            <b><?= e(Yama::EVENT_KINDS[$ev['kind']]) ?></b>
             <?= $ev['detail'] ? '<span>' . e($ev['detail']) . '</span>' : '' ?>
             <span class="muted small"><?= $ev['scan_code'] ? '<a href="/scans/' . e($ev['scan_code']) . '">' . e($ev['scan_code']) . '</a>' : e($ev['user_name'] ?? '') ?></span></li>
         <?php endforeach; ?>
@@ -83,7 +83,7 @@ $canEdit = Auth::can('edit') && $f['active'];
         <dt>Son görülme</dt><dd><?= e(fmt_date($f['last_seen'], true)) ?></dd>
         <?php if ($f['fixed_at']): ?><dt>Giderildi</dt><dd class="ok-text"><?= e(fmt_date($f['fixed_at'], true)) ?></dd><?php endif; ?>
         <?php if ((int) $f['reopened_n']): ?><dt>Yeniden açılma</dt><dd class="warn-text"><?= (int) $f['reopened_n'] ?> kez</dd><?php endif; ?>
-        <dt>Varlık</dt><dd><a href="/assets/<?= e($f['asset_code']) ?>"><?= e($f['asset_code']) ?></a> · <?= e(Gedik::EXPOSURES[$f['exposure']]) ?> · iş önemi <?= (int) $f['criticality'] ?>/5
+        <dt>Varlık</dt><dd><a href="/assets/<?= e($f['asset_code']) ?>"><?= e($f['asset_code']) ?></a> · <?= e(Yama::EXPOSURES[$f['exposure']]) ?> · iş önemi <?= (int) $f['criticality'] ?>/5
           <?= $f['department_name'] ? '<div class="muted small">' . e($f['department_name']) . '</div>' : '' ?></dd>
         <dt>Sorumlu</dt><dd><?= e($f['assignee_name'] ?? '—') ?><?= $f['ticket_ref'] ? ' · <span class="code">' . e($f['ticket_ref']) . '</span>' : '' ?></dd>
       </dl>
@@ -122,7 +122,7 @@ $canEdit = Auth::can('edit') && $f['active'];
       <h2>İstisnalar</h2>
       <ul class="plain">
         <?php foreach ($exs as $x): ?>
-          <li class="link-row"><a href="/exceptions/<?= e($x['code']) ?>"><span class="code"><?= e($x['code']) ?></span> <?= e(Gedik::EXCEPTION_KINDS[$x['kind']]) ?></a> <?= status_badge('exception', $x['status']) ?></li>
+          <li class="link-row"><a href="/exceptions/<?= e($x['code']) ?>"><span class="code"><?= e($x['code']) ?></span> <?= e(Yama::EXCEPTION_KINDS[$x['kind']]) ?></a> <?= status_badge('exception', $x['status']) ?></li>
         <?php endforeach; ?>
       </ul>
     </section>

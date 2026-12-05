@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 /** Önizleme sonucunu taşır; içe aktarma işlemini geri aldırmak için fırlatılır. */
 final class ScanPreview extends \RuntimeException

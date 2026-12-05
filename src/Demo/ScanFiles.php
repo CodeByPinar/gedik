@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik\Demo;
+namespace Yama\Demo;
 
 /**
  * Demo ve testler için tarayıcı çıktısı üretir: Nessus v2, Greenbone XML,

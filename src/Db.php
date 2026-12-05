@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 use PDO;
 use PDOException;

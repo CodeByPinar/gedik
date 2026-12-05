@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 /** Yalnızca eklenebilir denetim izi. UPDATE/DELETE tetikleyicilerle engelli. */
 final class Audit

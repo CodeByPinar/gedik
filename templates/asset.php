@@ -1,7 +1,7 @@
 <?php
-use Gedik\Assets;
-use Gedik\Auth;
-use Gedik\Gedik;
+use Yama\Assets;
+use Yama\Auth;
+use Yama\Yama;
 $tabs = ['active' => 'Açık', 'fixed' => 'Giderildi', 'all' => 'Tümü'];
 $open = array_filter($ports, static fn ($p) => $p['state'] === 'open');
 ?>
@@ -46,9 +46,9 @@ $open = array_filter($ports, static fn ($p) => $p['state'] === 'open');
     <section class="card">
       <h2>Bilgiler</h2>
       <dl class="kv">
-        <dt>Tür</dt><dd><?= e(Gedik::ASSET_TYPES[$a['asset_type']]) ?> · <?= e(Gedik::ENVIRONMENTS[$a['environment']]) ?></dd>
-        <dt>Erişim</dt><dd><?= e(Gedik::EXPOSURES[$a['exposure']]) ?></dd>
-        <dt>İş için önemi</dt><dd><?= e(Gedik::CRITICALITY[(int) $a['criticality']]) ?></dd>
+        <dt>Tür</dt><dd><?= e(Yama::ASSET_TYPES[$a['asset_type']]) ?> · <?= e(Yama::ENVIRONMENTS[$a['environment']]) ?></dd>
+        <dt>Erişim</dt><dd><?= e(Yama::EXPOSURES[$a['exposure']]) ?></dd>
+        <dt>İş için önemi</dt><dd><?= e(Yama::CRITICALITY[(int) $a['criticality']]) ?></dd>
         <dt>Birim</dt><dd><?= e($a['department_name'] ?? '—') ?></dd>
         <dt>Sahibi</dt><dd><?= e($a['owner_name'] ?? '—') ?></dd>
         <dt>İlk görülme</dt><dd><?= e(fmt_date($a['first_seen'], true)) ?></dd>
@@ -63,11 +63,11 @@ $open = array_filter($ports, static fn ($p) => $p['state'] === 'open');
       <table class="list compact">
         <thead><tr><th>Port</th><th>Servis</th><th>Son görülme</th></tr></thead>
         <tbody>
-        <?php foreach ($ports as $p): $risky = $p['state'] === 'open' && isset(Gedik::RISKY_PORTS[(int) $p['port']]); ?>
+        <?php foreach ($ports as $p): $risky = $p['state'] === 'open' && isset(Yama::RISKY_PORTS[(int) $p['port']]); ?>
           <tr class="<?= $p['state'] === 'closed' ? 'muted' : ($risky && $a['exposure'] !== 'internal' ? 'row-crit' : '') ?>">
             <td class="nowrap"><?= (int) $p['port'] ?>/<?= e($p['protocol']) ?><?= $p['state'] === 'closed' ? ' <span class="small">kapandı</span>' : '' ?></td>
             <td class="small"><?= e($p['service'] ?? '') ?> <span class="muted"><?= e(mb_strimwidth((string) $p['product'], 0, 40, '…')) ?></span>
-              <?= $risky ? ' <span class="chip">' . e(Gedik::RISKY_PORTS[(int) $p['port']]) . '</span>' : '' ?></td>
+              <?= $risky ? ' <span class="chip">' . e(Yama::RISKY_PORTS[(int) $p['port']]) . '</span>' : '' ?></td>
             <td class="small nowrap"><?= e(fmt_date($p['last_seen'])) ?></td>
           </tr>
         <?php endforeach; ?>

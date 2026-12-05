@@ -1,5 +1,5 @@
 <?php
-use Gedik\Auth;
+use Yama\Auth;
 $me = Auth::user();
 $forced = Auth::needs2faSetup();
 ?>
@@ -35,7 +35,7 @@ $forced = Auth::needs2faSetup();
         <li>Uygulamanın ürettiği kodu girip etkinleştirin.</li>
       </ol>
       <p class="secret" aria-label="Gizli anahtar"><?= e(trim(chunk_split((string) $secret, 4, ' '))) ?></p>
-      <p class="small muted">Hesap: <?= e($me['email']) ?> · Yayıncı: Gedik<br>
+      <p class="small muted">Hesap: <?= e($me['email']) ?> · Yayıncı: Yama<br>
         URI: <code class="small"><?= e($uri) ?></code></p>
       <form method="post" action="/me/2fa/enable" class="inline-form">
         <?= csrf_field() ?>

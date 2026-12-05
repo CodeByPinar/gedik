@@ -1,5 +1,5 @@
 <?php
-use Gedik\Gedik;
+use Yama\Yama;
 $tabs = ['open' => 'Bekleyen ve geçerli', 'pending' => 'Onay bekleyen', 'approved' => 'Onaylı', 'expired' => 'Süresi dolan', 'rejected' => 'Reddedilen', 'revoked' => 'Geri alınan', 'all' => 'Tümü'];
 ?>
 <div class="page-head">
@@ -23,7 +23,7 @@ $tabs = ['open' => 'Bekleyen ve geçerli', 'pending' => 'Onay bekleyen', 'approv
     <?php foreach ($rows as $x): $left = $x['status'] === 'approved' ? days_until($x['expires_on']) : null; ?>
       <tr>
         <td><a class="code" href="/exceptions/<?= e($x['code']) ?>"><?= e($x['code']) ?></a></td>
-        <td class="small"><?= e(Gedik::EXCEPTION_KINDS[$x['kind']]) ?></td>
+        <td class="small"><?= e(Yama::EXCEPTION_KINDS[$x['kind']]) ?></td>
         <td class="small"><b><?= (int) $x['finding_n'] ?></b> · <?= e(mb_strimwidth((string) $x['titles'], 0, 90, '…')) ?></td>
         <td class="small"><?= e($x['requested_by_name']) ?><div class="muted"><?= e(fmt_date($x['requested_at'])) ?></div></td>
         <td class="small"><?= e($x['decided_by_name'] ?? '—') ?><?= $x['decided_at'] ? '<div class="muted">' . e(fmt_date($x['decided_at'])) . '</div>' : '' ?></td>

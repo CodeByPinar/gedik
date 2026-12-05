@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 /** Panel ve rapor ölçüleri. */
 final class Stats
@@ -110,7 +110,7 @@ final class Stats
     /** İnternete açık varlıklarda riskli servisler (Nmap). */
     public static function riskyExposed(): array
     {
-        $ports = array_keys(Gedik::RISKY_PORTS);
+        $ports = array_keys(Yama::RISKY_PORTS);
         return Db::all(
             "SELECT a.code, a.hostname, a.ip, a.exposure, ap.port, ap.protocol, ap.service, ap.first_seen
                FROM asset_ports ap JOIN assets a ON a.id = ap.asset_id AND a.is_active = 1

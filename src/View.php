@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 final class View
 {
@@ -16,7 +16,7 @@ final class View
 
     public static function partial(string $template, array $vars = []): string
     {
-        $file = GEDIK_ROOT . '/templates/' . $template . '.php';
+        $file = YAMA_ROOT . '/templates/' . $template . '.php';
         if (!is_file($file)) {
             throw new \RuntimeException("Şablon yok: $template");
         }

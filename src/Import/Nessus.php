@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik\Import;
+namespace Yama\Import;
 
 /**
  * Nessus v2 (.nessus) dosyası.

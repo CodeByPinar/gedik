@@ -1,6 +1,6 @@
 <?php
-use Gedik\Auth;
-use Gedik\Gedik;
+use Yama\Auth;
+use Yama\Yama;
 $list = static function (array $rows, string $empty): void {
     if (!$rows) {
         echo '<p class="muted small">' . e($empty) . '</p>';
@@ -23,7 +23,7 @@ $list = static function (array $rows, string $empty): void {
 <div class="page-head">
   <div>
     <h1><span class="code"><?= e($s['code']) ?></span> <?= e($s['name']) ?></h1>
-    <p class="muted"><?= e(Gedik::SCANNERS[$s['scanner']]) ?> · <?= e(fmt_date($s['scanned_at'], true)) ?> · <?= e($s['file_name']) ?> (<?= e(number_format($s['file_size'] / 1024, 0, ',', '.')) ?> KB)</p>
+    <p class="muted"><?= e(Yama::SCANNERS[$s['scanner']]) ?> · <?= e(fmt_date($s['scanned_at'], true)) ?> · <?= e($s['file_name']) ?> (<?= e(number_format($s['file_size'] / 1024, 0, ',', '.')) ?> KB)</p>
   </div>
   <?php if ($stored && Auth::can('edit')): ?><div class="actions"><a class="btn" href="/scans/<?= e($s['code']) ?>/file">Ham dosya</a></div><?php endif; ?>
 </div>
@@ -55,7 +55,7 @@ $list = static function (array $rows, string $empty): void {
       <tbody>
       <?php foreach ($hosts as $h): ?>
         <tr><td><a href="/assets/<?= e($h['code']) ?>"><?= e($h['hostname'] ?: $h['ip']) ?></a> <span class="small muted"><?= e($h['hostname'] ? $h['ip'] : '') ?></span></td>
-          <td class="small"><?= e(Gedik::EXPOSURES[$h['exposure']]) ?></td>
+          <td class="small"><?= e(Yama::EXPOSURES[$h['exposure']]) ?></td>
           <td class="num"><?= (int) $h['active_n'] ?></td><td class="num"><?= (int) $h['new_n'] ?: '—' ?></td><td class="num"><?= (int) $h['fixed_n'] ?: '—' ?></td></tr>
       <?php endforeach; ?>
       </tbody>

@@ -13,7 +13,7 @@ jobs:
         image: mariadb:10.11
         env:
           MARIADB_ROOT_PASSWORD: root
-          MARIADB_DATABASE: gedik_test
+          MARIADB_DATABASE: yama_test
         ports: ["3306:3306"]
         options: >-
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
@@ -25,13 +25,13 @@ jobs:
       - name: Test hesapları (uygulama hesabı TRIGGER/DROP yetkisiz)
         run: |
           mysql -h127.0.0.1 -uroot -proot <<'SQL'
-          CREATE USER 'gedik_test_migrate'@'%' IDENTIFIED BY 'migrate-test-pass';
-          GRANT CREATE, ALTER, DROP, INDEX, REFERENCES, TRIGGER, SELECT, INSERT, UPDATE, DELETE ON gedik_test.* TO 'gedik_test_migrate'@'%';
-          CREATE USER 'gedik_test_app'@'%' IDENTIFIED BY 'app-test-pass';
-          GRANT SELECT, INSERT, UPDATE, DELETE ON gedik_test.* TO 'gedik_test_app'@'%';
+          CREATE USER 'yama_test_migrate'@'%' IDENTIFIED BY 'migrate-test-pass';
+          GRANT CREATE, ALTER, DROP, INDEX, REFERENCES, TRIGGER, SELECT, INSERT, UPDATE, DELETE ON yama_test.* TO 'yama_test_migrate'@'%';
+          CREATE USER 'yama_test_app'@'%' IDENTIFIED BY 'app-test-pass';
+          GRANT SELECT, INSERT, UPDATE, DELETE ON yama_test.* TO 'yama_test_app'@'%';
           SQL
       - name: Testler
-        run: GEDIK_CONFIG=tests/config.test.php php tests/run.php
+        run: YAMA_CONFIG=tests/config.test.php php tests/run.php
 
   install:
     name: install.sh — temiz Ubuntu 24.04
@@ -49,14 +49,14 @@ jobs:
         run: sudo ./deploy/install.sh --domain localhost --no-firewall
       - name: Duman testi
         run: |
-          curl -fsSk https://localhost/login | grep -q 'Gedik'
+          curl -fsSk https://localhost/login | grep -q 'Yama'
           test "$(curl -sk -o /dev/null -w '%{http_code}' https://localhost/bootstrap.php)" = 404
           for p in / /findings /assets /scans /exceptions /feeds /reports /settings; do
             test "$(curl -sk -o /dev/null -w '%{http_code}' https://localhost$p)" = 303
           done
-          test "$(sudo mariadb -N -B -e "SELECT COUNT(*) FROM gedik.scans WHERE status = 'done'")" -ge 10
-          sudo sh -c 'ls /var/lib/gedik/scans/*.gz' | head -3
+          test "$(sudo mariadb -N -B -e "SELECT COUNT(*) FROM yama.scans WHERE status = 'done'")" -ge 10
+          sudo sh -c 'ls /var/lib/yama/scans/*.gz' | head -3
           test "$(curl -sk -o /dev/null -w '%{http_code}' https://localhost/static/app.css)" = 200
-          sudo systemctl list-timers 'gedik-*' --no-pager
-          sudo systemctl start gedik-backup.service gedik-daily.service
-          sudo sh -c 'ls /var/backups/gedik/*/SHA256SUMS /var/backups/gedik/*/scans.tar'
+          sudo systemctl list-timers 'yama-*' --no-pager
+          sudo systemctl start yama-backup.service yama-daily.service
+          sudo sh -c 'ls /var/backups/yama/*/SHA256SUMS /var/backups/yama/*/scans.tar'

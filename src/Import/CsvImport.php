@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik\Import;
+namespace Yama\Import;
 
-use Gedik\Csv;
-use Gedik\Gedik;
+use Yama\Csv;
+use Yama\Yama;
 
 /**
  * Genel CSV. Sütunlar başlık adlarından tanınır (Türkçe ya da İngilizce);
@@ -59,13 +59,13 @@ final class CsvImport
             }
             $cvss = is_numeric(str_replace(',', '.', $v('cvss'))) ? (float) str_replace(',', '.', $v('cvss')) : null;
             $sevText = mb_strtolower($v('severity'));
-            $sev = $sevText !== '' && array_key_exists($sevText, self::SEV) ? self::SEV[$sevText] : Gedik::severityFromCvss($cvss);
+            $sev = $sevText !== '' && array_key_exists($sevText, self::SEV) ? self::SEV[$sevText] : Yama::severityFromCvss($cvss);
             $out->finding($host, [
                 'plugin_id'   => $v('plugin_id') !== '' ? 'csv-' . $v('plugin_id') : 'csv-' . substr(sha1(mb_strtolower($title)), 0, 16),
                 'title'       => $title,
                 'severity'    => $sev,
                 'cvss3'       => $cvss,
-                'cves'        => Gedik::cvesFrom($v('cve')),
+                'cves'        => Yama::cvesFrom($v('cve')),
                 'port'        => (int) $v('port'),
                 'protocol'    => $v('protocol') ?: 'tcp',
                 'description' => $v('description'),

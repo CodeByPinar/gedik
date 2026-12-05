@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 final class Config
 {
@@ -11,9 +11,9 @@ final class Config
     {
         $candidates = array_filter([
             $path,
-            getenv('GEDIK_CONFIG') ?: null,
-            '/etc/gedik/config.php',
-            GEDIK_ROOT . '/config/config.php',
+            getenv('YAMA_CONFIG') ?: null,
+            '/etc/yama/config.php',
+            YAMA_ROOT . '/config/config.php',
         ]);
         foreach ($candidates as $file) {
             if (is_file($file)) {
@@ -26,7 +26,7 @@ final class Config
             }
         }
         throw new \RuntimeException(
-            'Yapılandırma bulunamadı. config/config.example.php dosyasını /etc/gedik/config.php olarak kopyalayın.'
+            'Yapılandırma bulunamadı. config/config.example.php dosyasını /etc/yama/config.php olarak kopyalayın.'
         );
     }
 

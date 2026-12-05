@@ -1,5 +1,5 @@
 <?php
-use Gedik\Auth;
+use Yama\Auth;
 ?>
 <div class="page-head"><div><h1>Birimler</h1>
   <p class="muted">Varlıklar birime bağlanır; panel ve raporlar açık bulguları birime göre gösterir.</p></div></div>

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 /** Yıl bazlı, yarış koşuluna dayanıklı kod üreteci: AKS-2026-0001. */
 final class Seq

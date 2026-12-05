@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik\Import;
+namespace Yama\Import;
 
-use Gedik\Gedik;
+use Yama\Yama;
 
 /**
  * OpenVAS / Greenbone (GVM) XML raporu.
@@ -48,7 +48,7 @@ final class OpenVas
                 }
             }
             $threat = strtolower((string) $r->threat);
-            $sev = in_array($threat, ['log', 'debug', 'false positive'], true) ? null : Gedik::severityFromCvss($score);
+            $sev = in_array($threat, ['log', 'debug', 'false positive'], true) ? null : Yama::severityFromCvss($score);
             $cves = [];
             $urls = [];
             foreach ($nvt->refs->ref ?? [] as $ref) {
@@ -60,7 +60,7 @@ final class OpenVas
                 }
             }
             if (!$cves && isset($nvt->cve)) {
-                $cves = Gedik::cvesFrom((string) $nvt->cve);
+                $cves = Yama::cvesFrom((string) $nvt->cve);
             }
             [$port, $proto] = self::port((string) $r->port);
             $out->finding($host, [

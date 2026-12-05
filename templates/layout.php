@@ -1,6 +1,6 @@
 <?php
-use Gedik\Auth;
-use Gedik\Db;
+use Yama\Auth;
+use Yama\Db;
 $me = Auth::user();
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 // Gruplu kenar çubuğu: [başlık => [href => [etiket, yetki, rozet-anahtarı, ikon]]]
@@ -52,7 +52,7 @@ foreach ($groups as $items) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title><?= e($title ?? 'Gedik') ?> · Gedik</title>
+<title><?= e($title ?? 'Yama') ?> · Yama</title>
 <script src="/static/theme.js"></script>
 <link rel="stylesheet" href="/static/app.css">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
@@ -64,8 +64,8 @@ foreach ($groups as $items) {
 <?php if ($me): ?>
   <aside class="side" id="yan-menu">
     <a class="brand" href="/">
-      <span class="brand-mark">G</span>
-      <span class="brand-text"><b>Gedik</b><small><?= e(setting('org_name')) ?></small></span>
+      <span class="brand-mark">Y</span>
+      <span class="brand-text"><b>Yama</b><small><?= e(setting('org_name')) ?></small></span>
     </a>
     <nav class="side-nav" aria-label="Ana menü">
       <?php foreach ($groups as $g => $items):
@@ -83,7 +83,7 @@ foreach ($groups as $items) {
         </div>
       <?php endforeach; ?>
     </nav>
-    <p class="side-foot">Zafiyet yönetimi · v<?= e(GEDIK_VERSION) ?></p>
+    <p class="side-foot">Zafiyet yönetimi · v<?= e(YAMA_VERSION) ?></p>
   </aside>
   <button class="scrim" type="button" data-menu aria-label="Menüyü kapat" tabindex="-1"></button>
 <?php endif; ?>
@@ -112,7 +112,7 @@ foreach ($groups as $items) {
       <?php endforeach; ?>
       <?= $content ?>
     </main>
-    <footer class="foot muted">Gedik <?= e(GEDIK_VERSION) ?> · zafiyet yönetimi · <?= e(setting('org_name')) ?></footer>
+    <footer class="foot muted">Yama <?= e(YAMA_VERSION) ?> · zafiyet yönetimi · <?= e(setting('org_name')) ?></footer>
   </div>
 </div>
 </body>

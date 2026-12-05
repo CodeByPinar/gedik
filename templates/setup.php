@@ -2,7 +2,7 @@
 $cur = setting('org_name');
 ?>
 <div class="page-head"><div><h1>Hoş geldiniz</h1>
-  <p class="muted">Gedik'i kurumunuza göre ayarlamak için dört kısa adım. Hepsi sonradan Ayarlar sayfasından değiştirilebilir.</p></div></div>
+  <p class="muted">Yama'yı kurumunuza göre ayarlamak için dört kısa adım. Hepsi sonradan Ayarlar sayfasından değiştirilebilir.</p></div></div>
 
 <form method="post" action="/setup" data-stepper data-extra-steps="İlk tarama">
   <?= csrf_field() ?>

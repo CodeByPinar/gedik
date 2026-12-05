@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 /** Excel uyumlu CSV: UTF-8 BOM, noktalı virgül ayraç, formül enjeksiyonuna karşı kaçış. */
 final class Csv

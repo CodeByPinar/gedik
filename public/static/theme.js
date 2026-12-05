@@ -1,9 +1,9 @@
-// Gedik — tema tercihi sayfa çizilmeden uygulanır (yanıp sönmeyi önler). Satır içi betik CSP'ye takılacağı için ayrı dosya.
+// Yama — tema tercihi sayfa çizilmeden uygulanır (yanıp sönmeyi önler). Satır içi betik CSP'ye takılacağı için ayrı dosya.
 (function () {
   var d = document.documentElement;
   d.classList.add('js');
   try {
-    var t = localStorage.getItem('gedik-theme');
+    var t = localStorage.getItem('yama-theme');
     if (t === 'light' || t === 'dark') {
       d.dataset.theme = t;
     }

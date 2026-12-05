@@ -1,12 +1,12 @@
 <?php
-use Gedik\Auth;
-use Gedik\Gedik;
+use Yama\Auth;
+use Yama\Yama;
 $own = (int) $x['requested_by'] === Auth::id();
 ?>
 <p class="crumbs"><a href="/exceptions">İstisnalar</a> / <?= e($x['code']) ?></p>
 <div class="page-head">
   <div>
-    <h1><span class="code"><?= e($x['code']) ?></span> <?= e(Gedik::EXCEPTION_KINDS[$x['kind']]) ?></h1>
+    <h1><span class="code"><?= e($x['code']) ?></span> <?= e(Yama::EXCEPTION_KINDS[$x['kind']]) ?></h1>
     <p class="muted"><?= e($x['requested_by_name']) ?> · <?= e(fmt_date($x['requested_at'], true)) ?> · <?= count($rows) ?> bulgu</p>
   </div>
   <div class="head-badges"><?= status_badge('exception', $x['status']) ?></div>

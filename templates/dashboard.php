@@ -1,6 +1,6 @@
 <?php
-use Gedik\Auth;
-use Gedik\Gedik;
+use Yama\Auth;
+use Yama\Yama;
 $sevCounts = ['critical' => $s['critical_n'], 'high' => $s['high_n'], 'medium' => $s['medium_n'], 'low' => $s['low_n']];
 $maxDept = max(1, ...array_map(static fn ($d) => (int) $d['n'], $depts ?: [['n' => 1]]));
 ?>
@@ -54,7 +54,7 @@ $maxDept = max(1, ...array_map(static fn ($d) => (int) $d['n'], $depts ?: [['n' 
     <div class="section-head"><h2>Açık bulgular <small class="muted">son 12 hafta, hafta sonu itibarıyla</small></h2></div>
     <?= trend_svg($trend) ?>
     <div class="legend sev-legend">
-      <?php foreach (Gedik::SEVERITIES as $k => $l): ?><span><i class="s-<?= $k ?>"></i><?= e($l) ?> <b><?= (int) $sevCounts[$k] ?></b></span><?php endforeach; ?>
+      <?php foreach (Yama::SEVERITIES as $k => $l): ?><span><i class="s-<?= $k ?>"></i><?= e($l) ?> <b><?= (int) $sevCounts[$k] ?></b></span><?php endforeach; ?>
     </div>
   </section>
 
@@ -64,7 +64,7 @@ $maxDept = max(1, ...array_map(static fn ($d) => (int) $d['n'], $depts ?: [['n' 
       <?= gauge_svg($s['sla_pct'] ?? 0, $s['sla_pct'] === null ? 'veri yok' : '% süresinde') ?>
       <div class="score-parts">
         <p class="muted small"><?= (int) $s['sla_n'] ?> bulgu giderildi. Ortalama giderme süresi:</p>
-        <?php foreach (Gedik::SEVERITIES as $k => $l): $b = $s['sla_by'][$k] ?? null; ?>
+        <?php foreach (Yama::SEVERITIES as $k => $l): $b = $s['sla_by'][$k] ?? null; ?>
           <div class="score-part">
             <span><?= sev_badge($k) ?></span>
             <?= pct_bar($b['ontime_pct'] ?? 0) ?>
@@ -150,8 +150,8 @@ $maxDept = max(1, ...array_map(static fn ($d) => (int) $d['n'], $depts ?: [['n' 
     <h2>Dikkat</h2>
     <ul class="issue-list small">
       <?php foreach ($risky as $r): ?>
-        <li><span class="badge t-crit"><?= e(Gedik::EXPOSURES[$r['exposure']]) ?></span>
-          <span><a href="/assets/<?= e($r['code']) ?>"><?= e($r['hostname'] ?: $r['ip']) ?></a> üzerinde <?= e(Gedik::RISKY_PORTS[(int) $r['port']]) ?> açık (<?= (int) $r['port'] ?>/<?= e($r['protocol']) ?>)</span></li>
+        <li><span class="badge t-crit"><?= e(Yama::EXPOSURES[$r['exposure']]) ?></span>
+          <span><a href="/assets/<?= e($r['code']) ?>"><?= e($r['hostname'] ?: $r['ip']) ?></a> üzerinde <?= e(Yama::RISKY_PORTS[(int) $r['port']]) ?> açık (<?= (int) $r['port'] ?>/<?= e($r['protocol']) ?>)</span></li>
       <?php endforeach; ?>
       <?php foreach ($expiring as $x): ?>
         <li><span class="badge t-part">İstisna</span> <span><a href="/exceptions/<?= e($x['code']) ?>"><?= e($x['code']) ?></a> <?= e(fmt_date($x['expires_on'])) ?> tarihinde bitiyor; bulgular yeniden açılacak.</span></li>

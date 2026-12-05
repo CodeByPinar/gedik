@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-use Gedik\Audit;
-use Gedik\Auth;
-use Gedik\Exceptions;
-use Gedik\Stats;
-use Gedik\Db;
-use Gedik\HttpError;
-use Gedik\Totp;
-use Gedik\View;
+use Yama\Audit;
+use Yama\Auth;
+use Yama\Exceptions;
+use Yama\Stats;
+use Yama\Db;
+use Yama\HttpError;
+use Yama\Totp;
+use Yama\View;
 
 $I = '(?<id>\d+)';
 
@@ -84,7 +84,7 @@ return [
             'vulns'   => Stats::topVulns(8),
             'depts'   => Stats::byDepartment(),
             'risky'   => Stats::riskyExposed(),
-            'urgent'  => array_slice(\Gedik\Findings::list(['status' => 'active', 'sort' => 'priority']), 0, 8),
+            'urgent'  => array_slice(\Yama\Findings::list(['status' => 'active', 'sort' => 'priority']), 0, 8),
             'expiring' => Exceptions::expiringSoon(),
         ]);
     }],
@@ -186,7 +186,7 @@ return [
                 settings_reset();
                 $slaKeys = ['sla_critical', 'sla_high', 'sla_medium', 'sla_low', 'sla_kev', 'sla_internet_halve'];
                 $changed = array_filter($slaKeys, static fn ($k) => $old[$k] !== $vals[$k]);
-                $n = $changed ? \Gedik\Findings::recomputeDue() : 0;
+                $n = $changed ? \Yama\Findings::recomputeDue() : 0;
                 flash('ok', 'Ayarlar kaydedildi.' . ($n ? " $n açık bulgunun son tarihi yeniden hesaplandı." : ''));
             });
             Audit::log('settings.update', 'settings', null, $vals);
@@ -238,7 +238,7 @@ return [
                     }
                 }
                 settings_reset();
-                \Gedik\Findings::recomputeDue();
+                \Yama\Findings::recomputeDue();
                 Audit::log('settings.setup', 'settings', null, $vals + ['departments' => $names]);
             });
             flash('ok', 'Kurulum tamamlandı. Şimdi ilk tarama dosyanızı yükleyin.');

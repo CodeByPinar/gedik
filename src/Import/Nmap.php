@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik\Import;
+namespace Yama\Import;
 
 /**
  * Nmap XML çıktısı (nmap -oX). Zafiyet üretmez; varlıkları ve açık portları günceller.

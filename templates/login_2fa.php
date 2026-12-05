@@ -1,6 +1,6 @@
 <div class="login-card">
   <div class="login-head">
-    <span class="brand-mark big">B</span>
+    <span class="brand-mark big">Y</span>
     <div>
       <h1>Doğrulama kodu</h1>
       <p class="muted">Kimlik doğrulayıcı uygulamanızdaki 6 haneli kodu girin.</p>

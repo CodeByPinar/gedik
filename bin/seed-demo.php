@@ -16,14 +16,14 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/bootstrap.php';
 
-use Gedik\Assets;
-use Gedik\Auth;
-use Gedik\Db;
-use Gedik\Demo\ScanFiles;
-use Gedik\Exceptions;
-use Gedik\Feeds;
-use Gedik\Findings;
-use Gedik\Scans;
+use Yama\Assets;
+use Yama\Auth;
+use Yama\Db;
+use Yama\Demo\ScanFiles;
+use Yama\Exceptions;
+use Yama\Feeds;
+use Yama\Findings;
+use Yama\Scans;
 
 if (PHP_SAPI !== 'cli') {
     exit(1);
@@ -57,7 +57,7 @@ Db::exec("REPLACE INTO settings (k, v) VALUES ('org_name', 'Örnek Lojistik A.Ş
 settings_reset();
 $dep = array_column(Db::all('SELECT id, name FROM departments'), 'id', 'name');
 
-$tmp = sys_get_temp_dir() . '/gedik-demo-' . bin2hex(random_bytes(4));
+$tmp = sys_get_temp_dir() . '/yama-demo-' . bin2hex(random_bytes(4));
 mkdir($tmp, 0700);
 $file = static function (string $name, string $content) use ($tmp): string {
     $p = "$tmp/$name";
@@ -316,7 +316,7 @@ array_map('unlink', glob("$tmp/*"));
 rmdir($tmp);
 Auth::actAs(null);
 
-$s = \Gedik\Stats::summary();
+$s = \Yama\Stats::summary();
 echo "Demo verisi yüklendi: {$s['assets_n']} varlık, " . count($imported) . " tarama, {$s['active_n']} açık bulgu ({$s['critical_n']} kritik, {$s['overdue_n']} süresi geçen).\n";
 echo "Kullanıcılar (parola: " . DEMO_PASSWORD . "):\n";
 foreach ($users as $u) {

@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
 
-use Gedik\Assets;
-use Gedik\Auth;
-use Gedik\Csv;
-use Gedik\Db;
-use Gedik\Feeds;
-use Gedik\Findings;
-use Gedik\Gedik;
-use Gedik\HttpError;
-use Gedik\Scans;
-use Gedik\Stats;
-use Gedik\View;
+use Yama\Assets;
+use Yama\Auth;
+use Yama\Csv;
+use Yama\Db;
+use Yama\Feeds;
+use Yama\Findings;
+use Yama\Yama;
+use Yama\HttpError;
+use Yama\Scans;
+use Yama\Stats;
+use Yama\View;
 
 $A = '(?<code>VRL-\d{4}-\d{4,})';
 $S = '(?<code>TRM-\d{4}-\d{4,})';
@@ -44,10 +44,10 @@ return [
 
     ['GET', '/assets.csv', static function () {
         Auth::require('view');
-        Csv::send('gedik-varliklar-' . date('Ymd') . '.csv',
+        Csv::send('yama-varliklar-' . date('Ymd') . '.csv',
             ['Kod', 'Ad', 'IP', 'İşletim sistemi', 'Tür', 'Ortam', 'Kritiklik', 'Açıklık', 'Birim', 'Kritik', 'Yüksek', 'Orta', 'Düşük', 'Süresi geçen', 'Açık port', 'Son görülme'],
-            array_map(static fn ($r) => [$r['code'], $r['hostname'], $r['ip'], $r['os'], Gedik::ASSET_TYPES[$r['asset_type']], Gedik::ENVIRONMENTS[$r['environment']],
-                $r['criticality'], Gedik::EXPOSURES[$r['exposure']], $r['department_name'], (int) $r['crit_n'], (int) $r['high_n'], (int) $r['med_n'], (int) $r['low_n'],
+            array_map(static fn ($r) => [$r['code'], $r['hostname'], $r['ip'], $r['os'], Yama::ASSET_TYPES[$r['asset_type']], Yama::ENVIRONMENTS[$r['environment']],
+                $r['criticality'], Yama::EXPOSURES[$r['exposure']], $r['department_name'], (int) $r['crit_n'], (int) $r['high_n'], (int) $r['med_n'], (int) $r['low_n'],
                 (int) $r['overdue_n'], (int) $r['port_n'], fmt_date($r['last_seen'])], Assets::list(['active' => '0'])));
     }],
 
@@ -187,7 +187,7 @@ return [
         Auth::require('edit');
         $s = Scans::get($code) ?? throw new HttpError(404);
         $f = Scans::storedFile($s) ?? throw new HttpError(404, 'Ham dosya saklanmamış.');
-        \Gedik\Audit::log('scan.download', 'scan', $code);
+        \Yama\Audit::log('scan.download', 'scan', $code);
         header('Content-Type: application/gzip');
         header('Content-Disposition: attachment; filename="' . preg_replace('/[^A-Za-z0-9._-]/', '_', $s['file_name']) . '.gz"');
         header('Content-Length: ' . filesize($f));
@@ -225,12 +225,12 @@ return [
 
     ['GET', '/reports/summary', static function () {
         Auth::require('view');
-        \Gedik\Exceptions::expireDue();
+        \Yama\Exceptions::expireDue();
         return View::render('report_summary', [
             'title' => 'Zafiyet yönetimi özet raporu', 'back' => '/reports', 's' => Stats::summary(), 'trend' => Stats::trend(),
             'top' => Stats::topAssets(10), 'vulns' => Stats::topVulns(10), 'depts' => Stats::byDepartment(),
             'urgent' => array_slice(Findings::list(['status' => 'active']), 0, 15),
-            'exs' => \Gedik\Exceptions::list('approved'),
+            'exs' => \Yama\Exceptions::list('approved'),
         ], 'layout_print');
     }],
 

@@ -1,5 +1,5 @@
--- Gedik — varlıklar, taramalar, zafiyet tanımları, bulgular, istisnalar, KEV/EPSS.
--- Kurallar 004_gedik_triggers.sql dosyasında.
+-- Yama — varlıklar, taramalar, zafiyet tanımları, bulgular, istisnalar, KEV/EPSS.
+-- Kurallar 004_yama_triggers.sql dosyasında.
 
 SET NAMES utf8mb4;
 

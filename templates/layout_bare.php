@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($title ?? 'Gedik') ?> · Gedik</title>
+<title><?= e($title ?? 'Yama') ?> · Yama</title>
 <meta name="color-scheme" content="light dark">
 <script src="/static/theme.js"></script>
 <link rel="stylesheet" href="/static/app.css">

@@ -1,5 +1,5 @@
 -- delimiter //
--- Gedik iş kuralları. Uygulama hesabının TRIGGER yetkisi yoktur; bu kurallar
+-- Yama iş kuralları. Uygulama hesabının TRIGGER yetkisi yoktur; bu kurallar
 -- uygulama atlatılsa da geçerlidir.
 
 -- ------------------------------------------------------------------ Taramalar

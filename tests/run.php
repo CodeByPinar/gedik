@@ -4,28 +4,28 @@ declare(strict_types=1);
 // Entegrasyon testleri — GERÇEK bir MariaDB'ye karşı çalışır ve test
 // veritabanını SIFIRLAR. Asla üretim veritabanına yöneltmeyin.
 //
-//   GEDIK_CONFIG=tests/config.test.php php tests/run.php
+//   YAMA_CONFIG=tests/config.test.php php tests/run.php
 //
-// Testler uygulama hesabıyla (gedik_app) çalışır; böylece kuralların
+// Testler uygulama hesabıyla (yama_app) çalışır; böylece kuralların
 // yalnızca uygulama kodunda değil, veritabanında da geçerli olduğu
 // doğrulanır.
 
 require __DIR__ . '/../src/bootstrap.php';
 
-use Gedik\Assets;
-use Gedik\Auth;
-use Gedik\Config;
-use Gedik\Csv;
-use Gedik\Db;
-use Gedik\Demo\ScanFiles;
-use Gedik\Exceptions;
-use Gedik\Feeds;
-use Gedik\Findings;
-use Gedik\Gedik;
-use Gedik\Scans;
-use Gedik\Seq;
-use Gedik\Stats;
-use Gedik\Totp;
+use Yama\Assets;
+use Yama\Auth;
+use Yama\Config;
+use Yama\Csv;
+use Yama\Db;
+use Yama\Demo\ScanFiles;
+use Yama\Exceptions;
+use Yama\Feeds;
+use Yama\Findings;
+use Yama\Yama;
+use Yama\Scans;
+use Yama\Seq;
+use Yama\Stats;
+use Yama\Totp;
 
 if (!str_contains((string) Config::get('db.dsn'), 'test')) {
     fwrite(STDERR, "Güvenlik: test veritabanı adında 'test' geçmeli.\n");
@@ -102,7 +102,7 @@ $approver = $mk('approver@test.local', 'approver');
 Auth::actAs($editor);
 
 $fx = __DIR__ . '/fixtures';
-$tmp = sys_get_temp_dir() . '/gedik-test-' . getmypid();
+$tmp = sys_get_temp_dir() . '/yama-test-' . getmypid();
 @mkdir($tmp, 0700);
 $n = 0;
 /** İçeriği geçici dosyaya yazıp içe aktarır. */
@@ -130,20 +130,20 @@ test('SLA ayarları ve birimler yüklü', fn () => ok(setting('sla_critical') ==
     && (int) Db::value('SELECT COUNT(*) FROM departments') === 4));
 
 echo "\nPuanlama ve SLA\n";
-test('CVSS → önem derecesi (NVD eşikleri)', fn () => ok(Gedik::severityFromCvss(9.0) === 'critical' && Gedik::severityFromCvss(8.9) === 'high'
-    && Gedik::severityFromCvss(4.0) === 'medium' && Gedik::severityFromCvss(0.1) === 'low' && Gedik::severityFromCvss(0.0) === null && Gedik::severityFromCvss(null) === null));
-test('SLA: iç ağ, internet (yarısı), KEV (en çok 7 gün)', fn () => ok(Gedik::slaDays('high') === 30 && Gedik::slaDays('high', 'internet') === 15
-    && Gedik::slaDays('critical', 'internet') === 8 && Gedik::slaDays('critical', 'internet', true) === 7 && Gedik::slaDays('low', 'internal', true) === 7
-    && Gedik::slaDays('medium', 'dmz') === 90));
-test('son tarih açılış gününden sayılır', fn () => ok(Gedik::dueDate('2026-01-01 23:50:00', 'medium') === '2026-04-01'));
+test('CVSS → önem derecesi (NVD eşikleri)', fn () => ok(Yama::severityFromCvss(9.0) === 'critical' && Yama::severityFromCvss(8.9) === 'high'
+    && Yama::severityFromCvss(4.0) === 'medium' && Yama::severityFromCvss(0.1) === 'low' && Yama::severityFromCvss(0.0) === null && Yama::severityFromCvss(null) === null));
+test('SLA: iç ağ, internet (yarısı), KEV (en çok 7 gün)', fn () => ok(Yama::slaDays('high') === 30 && Yama::slaDays('high', 'internet') === 15
+    && Yama::slaDays('critical', 'internet') === 8 && Yama::slaDays('critical', 'internet', true) === 7 && Yama::slaDays('low', 'internal', true) === 7
+    && Yama::slaDays('medium', 'dmz') === 90));
+test('son tarih açılış gününden sayılır', fn () => ok(Yama::dueDate('2026-01-01 23:50:00', 'medium') === '2026-04-01'));
 test('öncelik puanı ve kademeler', function () {
-    ok(Gedik::priority(10.0, 'critical', true, 0.97, 'internet', 5) === 100, 'üst sınır');
-    ok(Gedik::priority(null, 'low', false, null, 'internal', 1) === 10, 'CVSS yoksa önem derecesinden');
-    ok(Gedik::priority(7.5, 'high', false, 0.0, 'internal', 3) === 40);
-    ok(Gedik::tier(70) === 'P1' && Gedik::tier(69) === 'P2' && Gedik::tier(50) === 'P2' && Gedik::tier(30) === 'P3' && Gedik::tier(29) === 'P4');
+    ok(Yama::priority(10.0, 'critical', true, 0.97, 'internet', 5) === 100, 'üst sınır');
+    ok(Yama::priority(null, 'low', false, null, 'internal', 1) === 10, 'CVSS yoksa önem derecesinden');
+    ok(Yama::priority(7.5, 'high', false, 0.0, 'internal', 3) === 40);
+    ok(Yama::tier(70) === 'P1' && Yama::tier(69) === 'P2' && Yama::tier(50) === 'P2' && Yama::tier(30) === 'P3' && Yama::tier(29) === 'P4');
 });
-test('CVE ayıklama ve doğrulama', fn () => ok(Gedik::normalizeCve(' cve-2021-44228 ') === 'CVE-2021-44228' && Gedik::normalizeCve('CVE-21-1') === null
-    && Gedik::cvesFrom('CVE-2021-1, cve-2021-44228;CVE-2017-0144 CVE-2021-44228') === ['CVE-2021-44228', 'CVE-2017-0144']));
+test('CVE ayıklama ve doğrulama', fn () => ok(Yama::normalizeCve(' cve-2021-44228 ') === 'CVE-2021-44228' && Yama::normalizeCve('CVE-21-1') === null
+    && Yama::cvesFrom('CVE-2021-1, cve-2021-44228;CVE-2017-0144 CVE-2021-44228') === ['CVE-2021-44228', 'CVE-2017-0144']));
 
 echo "\nAyrıştırıcılar (örnek dosyalar)\n";
 test('dosya türü içerikten tanınır', fn () => ok(Scans::detect("$fx/sample.nessus", 'x.xml') === 'nessus' && Scans::detect("$fx/sample-openvas.xml", 'r.xml') === 'openvas'

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 final class Findings
 {
@@ -38,11 +38,11 @@ final class Findings
         $status = $f['status'] ?? 'active';
         if ($status === 'active') {
             $where[] = "f.status IN ('open','in_progress')";
-        } elseif (isset(Gedik::STATUSES[$status])) {
+        } elseif (isset(Yama::STATUSES[$status])) {
             $where[] = 'f.status = ?';
             $p[] = $status;
         }
-        if (isset(Gedik::SEVERITIES[$f['severity'] ?? ''])) {
+        if (isset(Yama::SEVERITIES[$f['severity'] ?? ''])) {
             $where[] = 'v.severity = ?';
             $p[] = $f['severity'];
         }
@@ -58,7 +58,7 @@ final class Findings
             $where[] = 'a.department_id = ?';
             $p[] = (int) $f['department_id'];
         }
-        if (($f['exposure'] ?? '') !== '' && isset(Gedik::EXPOSURES[$f['exposure']])) {
+        if (($f['exposure'] ?? '') !== '' && isset(Yama::EXPOSURES[$f['exposure']])) {
             $where[] = 'a.exposure = ?';
             $p[] = $f['exposure'];
         }
@@ -100,9 +100,9 @@ final class Findings
     {
         $f['kev'] = (int) $f['kev'] === 1;
         $f['epss'] = $f['epss'] !== null ? (float) $f['epss'] : null;
-        $f['priority'] = Gedik::priority($f['cvss3'] !== null ? (float) $f['cvss3'] : null, $f['severity'], $f['kev'], $f['epss'], $f['exposure'], (int) $f['criticality']);
-        $f['tier'] = Gedik::tier($f['priority']);
-        $f['active'] = in_array($f['status'], Gedik::ACTIVE, true);
+        $f['priority'] = Yama::priority($f['cvss3'] !== null ? (float) $f['cvss3'] : null, $f['severity'], $f['kev'], $f['epss'], $f['exposure'], (int) $f['criticality']);
+        $f['tier'] = Yama::tier($f['priority']);
+        $f['active'] = in_array($f['status'], Yama::ACTIVE, true);
         $f['days_left'] = $f['active'] ? days_until($f['due_date']) : null;
         return $f;
     }
@@ -124,7 +124,7 @@ final class Findings
     /** Elle yalnızca "açık" ↔ "çalışılıyor" geçişi yapılır. Diğerleri tarama ya da istisnayla. */
     public static function setStatus(array $f, string $status, string $note = ''): void
     {
-        if (!in_array($status, Gedik::ACTIVE, true)) {
+        if (!in_array($status, Yama::ACTIVE, true)) {
             throw new \DomainException('Bu durum elle verilemez. Giderildi kararını tarama, risk kabulünü istisna verir.');
         }
         if (!$f['active']) {
@@ -135,7 +135,7 @@ final class Findings
         }
         Db::tx(static function () use ($f, $status, $note) {
             Db::exec('UPDATE findings SET status = ? WHERE id = ?', [$status, $f['id']]);
-            self::event((int) $f['id'], 'status', Gedik::STATUSES[$f['status']] . ' → ' . Gedik::STATUSES[$status] . ($note !== '' ? ": $note" : ''));
+            self::event((int) $f['id'], 'status', Yama::STATUSES[$f['status']] . ' → ' . Yama::STATUSES[$status] . ($note !== '' ? ": $note" : ''));
         });
         Audit::log('finding.status', 'finding', (string) $f['id'], ['status' => $status]);
     }
@@ -180,7 +180,7 @@ final class Findings
         );
         $n = 0;
         foreach ($rows as $r) {
-            $due = Gedik::dueDate($r['opened_at'], $r['severity'], $r['exposure'], (int) $r['kev'] === 1);
+            $due = Yama::dueDate($r['opened_at'], $r['severity'], $r['exposure'], (int) $r['kev'] === 1);
             if ($due !== $r['due_date']) {
                 Db::exec('UPDATE findings SET due_date = ? WHERE id = ?', [$due, $r['id']]);
                 self::event((int) $r['id'], 'due', 'Son tarih ' . fmt_date($r['due_date']) . ' → ' . fmt_date($due) . ((int) $r['kev'] ? ' (KEV)' : ''));

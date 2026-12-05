@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($title ?? 'Gedik') ?> · <?= e(setting('org_name')) ?></title>
+<title><?= e($title ?? 'Yama') ?> · <?= e(setting('org_name')) ?></title>
 <link rel="stylesheet" href="/static/print.css">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <script src="/static/app.js" defer></script>

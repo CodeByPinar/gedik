@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 /**
  * Risk kabulü ve yanlış pozitif. Akış: istek (pending) → onay / ret.
@@ -22,7 +22,7 @@ final class Exceptions
         $where = match ($status) {
             'open'  => "x.status IN ('pending','approved')",
             'all'   => '1 = 1',
-            default => isset(Gedik::EXCEPTION_STATUSES[$status]) ? 'x.status = ' . Db::pdo()->quote($status) : '1 = 1',
+            default => isset(Yama::EXCEPTION_STATUSES[$status]) ? 'x.status = ' . Db::pdo()->quote($status) : '1 = 1',
         };
         return Db::all(
             "SELECT x.*, r.name AS requested_by_name, d.name AS decided_by_name,
@@ -42,7 +42,7 @@ final class Exceptions
     /** @param int[] $findingIds */
     public static function request(string $kind, array $findingIds, string $reason, ?string $compensating, ?string $expiresOn): string
     {
-        if (!isset(Gedik::EXCEPTION_KINDS[$kind])) {
+        if (!isset(Yama::EXCEPTION_KINDS[$kind])) {
             throw new \DomainException('İstisna türünü seçin.');
         }
         $findingIds = array_values(array_unique(array_filter(array_map('intval', $findingIds))));
@@ -56,7 +56,7 @@ final class Exceptions
         foreach ($findingIds as $id) {
             $f = Findings::get($id) ?? throw new \DomainException("Bulgu bulunamadı: $id");
             if (!$f['active']) {
-                throw new \DomainException("#$id numaralı bulgu açık değil (" . Gedik::STATUSES[$f['status']] . ').');
+                throw new \DomainException("#$id numaralı bulgu açık değil (" . Yama::STATUSES[$f['status']] . ').');
             }
             $pending = Db::value(
                 "SELECT x.code FROM exceptions x JOIN exception_findings ef ON ef.exception_id = x.id WHERE ef.finding_id = ? AND x.status = 'pending'", [$id]);
@@ -72,7 +72,7 @@ final class Exceptions
             );
             foreach ($findingIds as $id) {
                 Db::exec('INSERT INTO exception_findings (exception_id, finding_id) VALUES (?, ?)', [$xid, $id]);
-                Findings::event($id, 'exception', Gedik::EXCEPTION_KINDS[$kind] . " istendi: $code");
+                Findings::event($id, 'exception', Yama::EXCEPTION_KINDS[$kind] . " istendi: $code");
             }
             return $code;
         });
@@ -100,9 +100,9 @@ final class Exceptions
                 [$status, Auth::id(), str_or_null($note, 4000), $x['id']]);
             $target = $x['kind'] === 'risk_acceptance' ? 'risk_accepted' : 'false_positive';
             foreach (Db::all('SELECT f.id, f.status FROM exception_findings ef JOIN findings f ON f.id = ef.finding_id WHERE ef.exception_id = ?', [$x['id']]) as $f) {
-                if ($status === 'approved' && in_array($f['status'], Gedik::ACTIVE, true)) {
+                if ($status === 'approved' && in_array($f['status'], Yama::ACTIVE, true)) {
                     Db::exec('UPDATE findings SET status = ? WHERE id = ?', [$target, $f['id']]);
-                    Findings::event((int) $f['id'], 'exception', "{$x['code']} onaylandı → " . Gedik::STATUSES[$target]
+                    Findings::event((int) $f['id'], 'exception', "{$x['code']} onaylandı → " . Yama::STATUSES[$target]
                         . ($x['expires_on'] ? ' (' . fmt_date($x['expires_on']) . ' tarihine kadar)' : ''));
                 } else {
                     Findings::event((int) $f['id'], 'exception', "{$x['code']} " . ($status === 'approved' ? 'onaylandı' : 'reddedildi') . ($note !== '' ? ": $note" : ''));
@@ -144,7 +144,7 @@ final class Exceptions
             foreach (Db::all('SELECT f.id, f.status, f.due_date FROM exception_findings ef JOIN findings f ON f.id = ef.finding_id WHERE ef.exception_id = ?', [$x['id']]) as $f) {
                 if ($f['status'] === $from) {
                     Db::exec("UPDATE findings SET status = 'open' WHERE id = ?", [$f['id']]);
-                    Findings::event((int) $f['id'], 'exception', "{$x['code']} " . Gedik::EXCEPTION_STATUSES[$status] . " → Açık. $note");
+                    Findings::event((int) $f['id'], 'exception', "{$x['code']} " . Yama::EXCEPTION_STATUSES[$status] . " → Açık. $note");
                 }
             }
         });

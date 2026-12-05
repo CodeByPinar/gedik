@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Gedik;
+namespace Yama;
 
 final class Auth
 {
@@ -20,7 +20,7 @@ final class Auth
 
     public static function startSession(): void
     {
-        session_name('gedik_sid');
+        session_name('yama_sid');
         session_set_cookie_params([
             'lifetime' => 0,
             'path'     => '/',

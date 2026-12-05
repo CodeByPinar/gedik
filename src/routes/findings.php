@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-use Gedik\Auth;
-use Gedik\Csv;
-use Gedik\Db;
-use Gedik\Exceptions;
-use Gedik\Findings;
-use Gedik\Gedik;
-use Gedik\HttpError;
-use Gedik\View;
+use Yama\Auth;
+use Yama\Csv;
+use Yama\Db;
+use Yama\Exceptions;
+use Yama\Findings;
+use Yama\Yama;
+use Yama\HttpError;
+use Yama\View;
 
 $I = '(?<id>\d+)';
 $X = '(?<code>IST-\d{4}-\d{4,})';
@@ -46,14 +46,14 @@ return [
     ['GET', '/findings.csv', static function () use ($filters) {
         Auth::require('view');
         $rows = Findings::list($filters(), 100000);
-        \Gedik\Audit::log('finding.export', 'finding', null, ['rows' => count($rows), 'query' => $_GET]);
-        Csv::send('gedik-bulgular-' . date('Ymd') . '.csv',
+        \Yama\Audit::log('finding.export', 'finding', null, ['rows' => count($rows), 'query' => $_GET]);
+        Csv::send('yama-bulgular-' . date('Ymd') . '.csv',
             ['No', 'Öncelik', 'Puan', 'Önem', 'CVSS', 'Zafiyet', 'CVE', 'KEV', 'EPSS', 'Varlık', 'Ad', 'IP', 'Port', 'Açıklık', 'Birim',
              'Durum', 'İlk görülme', 'Son görülme', 'Son tarih', 'Kalan gün', 'Sorumlu', 'İş kaydı', 'Giderildi'],
-            array_map(static fn ($r) => [$r['id'], $r['tier'], $r['priority'], Gedik::SEVERITIES[$r['severity']], $r['cvss3'], $r['title'], $r['cves'],
+            array_map(static fn ($r) => [$r['id'], $r['tier'], $r['priority'], Yama::SEVERITIES[$r['severity']], $r['cvss3'], $r['title'], $r['cves'],
                 $r['kev'] ? 'evet' : '', $r['epss'] !== null ? number_format($r['epss'], 3, ',', '') : '', $r['asset_code'], $r['hostname'], $r['ip'],
-                $r['port'] ? $r['port'] . '/' . $r['protocol'] : '', Gedik::EXPOSURES[$r['exposure']], $r['department_name'],
-                Gedik::STATUSES[$r['status']], fmt_date($r['first_seen']), fmt_date($r['last_seen']), fmt_date($r['due_date']),
+                $r['port'] ? $r['port'] . '/' . $r['protocol'] : '', Yama::EXPOSURES[$r['exposure']], $r['department_name'],
+                Yama::STATUSES[$r['status']], fmt_date($r['first_seen']), fmt_date($r['last_seen']), fmt_date($r['due_date']),
                 $r['days_left'], $r['assignee_name'], $r['ticket_ref'], fmt_date($r['fixed_at'])], $rows));
     }],
 

@@ -1,5 +1,5 @@
 <?php
-use Gedik\Gedik;
+use Yama\Yama;
 $kinds = [
     'auto'    => ['Bilmiyorum, siz anlayın', 'Dosyanın içine bakılarak türü bulunur. Çoğu durumda bunu seçin.'],
     'nessus'  => ['Nessus', 'Tenable Nessus\'tan "Export → Nessus" ile alınan .nessus dosyası.'],

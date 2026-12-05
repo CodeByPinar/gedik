@@ -1,5 +1,5 @@
 [Unit]
-Description=Gedik - her gece 03:15'te yedek
+Description=Yama - her gece 03:15'te yedek
 
 [Timer]
 OnCalendar=*-*-* 03:15:00 Europe/Istanbul

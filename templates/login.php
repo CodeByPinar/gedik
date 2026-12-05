@@ -1,6 +1,6 @@
 <div class="auth">
   <aside class="auth-hero">
-    <div class="brand-line"><span class="brand-mark">G</span> Gedik</div>
+    <div class="brand-line"><span class="brand-mark">Y</span> Yama</div>
     <div>
       <h2>Zafiyet yönetimi</h2>
       <p>Tarama sonuçlarını tek yerde toplar; hangi açığın önce kapatılacağını ve kimin sorumlu olduğunu gösterir.</p>
@@ -10,7 +10,7 @@
       <li><?= icon('flag') ?><span><b>Önce hangisi?</b>Açığın ciddiyeti, saldırılarda kullanılıp kullanılmadığı ve sistemin önemi birlikte değerlendirilir.</span></li>
       <li><?= icon('clock') ?><span><b>Son tarih ve onay</b>Her açığa önemine göre son tarih verilir. Risk kabulü süreli ve ikinci bir kişinin onayıyla.</span></li>
     </ul>
-    <p class="auth-foot"><?= e(setting('org_name')) ?> · Gedik <?= e(GEDIK_VERSION) ?></p>
+    <p class="auth-foot"><?= e(setting('org_name')) ?> · Yama <?= e(YAMA_VERSION) ?></p>
   </aside>
   <div class="login-card">
     <div class="login-head">
