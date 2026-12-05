@@ -27,7 +27,7 @@ PHP 8.3 + MariaDB ile yazıldı. Framework, Composer bağımlılığı ve CDN yo
 
 <sub>Proje Aralık 2026'ya kadar **Gedik** adını taşıyordu. Gedik adıyla yapılmış 0.1 kurulumları (`/opt/gedik`, `gedik` veritabanı) yeni ada kendiliğinden taşınmaz; Yama yanına ayrı olarak kurulur.</sub>
 
-> **Kullanım kılavuzu:** [Yama-Kullanim-Kilavuzu.pdf](docs/kilavuz/Yama-Kullanim-Kilavuzu.pdf) (25 sayfa, A4). Roller, tarama yükleme, bulgular, öncelik hesabı, istisna onayı, raporlar, önerilen çalışma düzeni ve sık sorulan sorular. Son kullanıcılar ve yöneticiler için.
+> **Kullanım kılavuzu:** [Yama-Kullanim-Kilavuzu.pdf](docs/kilavuz/Yama-Kullanim-Kilavuzu.pdf) (24 sayfa, A4). Roller, tarama yükleme, bulgular, öncelik hesabı, istisna onayı, raporlar, önerilen çalışma düzeni ve sık sorulan sorular. Son kullanıcılar ve yöneticiler için.
 
 ## İçindekiler
 
